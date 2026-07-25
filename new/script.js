@@ -5,6 +5,29 @@ let activeAccountIndex = 0;
 const DEFAULT_WALLET = '';
 let isMiningLocal = false;
 let prices = { usd: 0, mxn: 0 };
+
+const FIRST_PAYMENT_GOAL_XMR = 0.11;
+function updateFirstPaymentGoal(balanceXmr) {
+    const bar = document.getElementById('firstPaymentGoalBar');
+    const percentEl = document.getElementById('firstPaymentGoalPercent');
+    const subtext = document.getElementById('firstPaymentGoalSubtext');
+    const title = document.getElementById('firstPaymentGoalTitle');
+    const panel = document.getElementById('firstPaymentGoalPanel');
+    if (!bar) return;
+    const pct = Math.min(100, Math.max(0, (balanceXmr / FIRST_PAYMENT_GOAL_XMR) * 100));
+    bar.style.width = pct.toFixed(1) + '%';
+    percentEl.textContent = Math.floor(pct) + '%';
+    if (balanceXmr >= FIRST_PAYMENT_GOAL_XMR) {
+        title.textContent = '¡Meta alcanzada!';
+        subtext.textContent = `Ya juntaste ${balanceXmr.toFixed(6)} XMR — puedes retirar tu primera paga.`;
+        if (panel) panel.style.borderColor = 'rgba(16,185,129,0.35)';
+    } else {
+        const missing = Math.max(0, FIRST_PAYMENT_GOAL_XMR - balanceXmr);
+        title.textContent = 'Recibe tu primera paga';
+        subtext.textContent = `Te falta ${missing.toFixed(6)} XMR para alcanzar los ${FIRST_PAYMENT_GOAL_XMR} XMR de tu primer retiro`;
+        if (panel) panel.style.borderColor = '';
+    }
+}
 let currentXmrBalance = 0;
 let selectedWorkerObj = null;
 
@@ -54,12 +77,7 @@ const elements = {
     globalRam: document.getElementById('globalRam'),
     tempSlider: document.getElementById('tempSlider'),
     tempValueLabel: document.getElementById('tempValueLabel'),
-    openCalcBtn: document.getElementById('openCalcBtn'),
-    calculatorModal: document.getElementById('calculatorModal'),
-    calcXmr: document.getElementById('calcXmr'),
-    calcUsd: document.getElementById('calcUsd'),
-    calcMxn: document.getElementById('calcMxn'),
-    calcRatesLabel: document.getElementById('calcRatesLabel'),
+
     deviceDetailsModal: document.getElementById('deviceDetailsModal'),
     modalDeviceTitle: document.getElementById('modalDeviceTitle'),
     modalDeviceStatusDot: document.getElementById('modalDeviceStatusDot'),
@@ -70,11 +88,7 @@ const elements = {
     modalDeviceSharesAcc: document.getElementById('modalDeviceSharesAcc'),
     modalDeviceSharesRej: document.getElementById('modalDeviceSharesRej'),
     modalDeviceSharesRating: document.getElementById('modalDeviceSharesRating'),
-    hwCpuModel: document.getElementById('hwCpuModel'),
-    hwPlatform: document.getElementById('hwPlatform'),
-    hwThreads: document.getElementById('hwThreads'),
-    hwTemp: document.getElementById('hwTemp'),
-    hwIp: document.getElementById('hwIp'),
+
 
     keyAddrText: document.getElementById('keyAddrText'),
     keySeedText: document.getElementById('keySeedText'),
@@ -211,25 +225,17 @@ window.showSetupFlow = function(flow) {
     }
 };
 
-window.regenerateNewSeed = function() {
-    elements.setupWalletSeed.value = "";
-    showSeedWordsLoading();
-    window.MoneroWalletService.createRealWallet()
-        .then((keys) => {
-            lastDerivedKeys = keys;
-            elements.setupWalletSeed.value = keys.seed;
-            renderSeedWordsGrid(keys.seed);
-            validateMnemonicInput();
-        })
-        .catch((err) => {
-            console.error('[new/script.js] Error regenerando semilla:', err);
-            showToast('Error generando wallet real: ' + err.message + ' (ver consola F12)');
-        });
-};
-
 window.hideSetupFlow = function() {
     elements.setupScreen.style.display = 'none';
-    elements.onboardingScreen.style.display = 'flex';
+    if (accounts && accounts.length > 0) {
+        // Ya existen carteras: regresamos a la app (pidiendo PIN), no al onboarding de bienvenida.
+        unlockPinInput = "";
+        updateUnlockPinDots();
+        elements.unlockPromptText.textContent = 'Ingresa tu código PIN de 4 dígitos';
+        elements.unlockScreen.style.display = 'flex';
+    } else {
+        elements.onboardingScreen.style.display = 'flex';
+    }
 };
 
 window.validateMnemonicInput = function() {
@@ -704,7 +710,7 @@ function loadActiveAccount() {
         return;
     }
 
-    elements.activeAccountName.textContent = (acct.address || '----').substring(0, 4);
+    elements.activeAccountName.textContent = acct.name;
     if (elements.toolsActiveAccountName) elements.toolsActiveAccountName.textContent = acct.name;
     elements.cardWalletAccountName.textContent = acct.name;
     elements.displayActiveWalletName.textContent = acct.name;
@@ -737,8 +743,10 @@ async function syncRealChainBalance() {
     const acct = accounts[activeAccountIndex];
     if (!acct || !acct.address || !acct.viewKey || !window.MoneroWalletService) return;
     const badge = document.getElementById('balanceRealtimeBadge');
+    const dot = document.getElementById('balanceStatusDot');
     try {
         if (badge) { badge.textContent = '● Consultando red Monero...'; badge.classList.add('stale'); }
+        if (dot) { dot.style.background = '#f59e0b'; dot.title = 'Consultando red Monero...'; }
         const data = await window.MoneroWalletService.getRealBalanceViewOnly({
             address: acct.address,
             viewKey: acct.viewKey,
@@ -747,9 +755,20 @@ async function syncRealChainBalance() {
         elements.xmrBalance.textContent = data.unlockedXmr === 0 ? "0" : data.unlockedXmr.toFixed(6);
         if (prices.usd > 0) elements.usdBalance.textContent = formatComma(data.unlockedXmr * prices.usd);
         if (prices.mxn > 0) elements.mxBalance.textContent = formatComma(data.unlockedXmr * prices.mxn);
+        updateFirstPaymentGoal(data.unlockedXmr);
         if (badge) { badge.textContent = '● Saldo real verificado en la red Monero'; badge.classList.remove('stale'); }
+        if (dot) {
+            if (data.unlockedXmr >= FIRST_PAYMENT_GOAL_XMR) {
+                dot.style.background = '#10b981';
+                dot.title = 'Saldo real verificado — ¡meta de 0.01 XMR alcanzada!';
+            } else {
+                dot.style.background = '#3b82f6';
+                dot.title = 'Saldo real verificado — aún no alcanzas la meta de 0.01 XMR';
+            }
+        }
     } catch (e) {
         if (badge) { badge.textContent = '● No se pudo verificar en cadena (usando último dato conocido)'; badge.classList.add('stale'); }
+        if (dot) { dot.style.background = '#ef4444'; dot.title = 'No se pudo verificar en cadena (usando último dato conocido)'; }
         console.error('syncRealChainBalance error', e);
     }
 }
@@ -774,6 +793,231 @@ window.copyKeyToClipboard = function(elementId) {
     document.execCommand("copy");
     document.body.removeChild(tempTextarea);
     showToast("¡Copiado al portapapeles!");
+};
+
+window.toggleInlineAccountSwitcher = function() {
+    const panel = document.getElementById('inlineAccountSwitcherPanel');
+    const chevron = document.getElementById('accountSwitcherChevron');
+    const isOpen = panel.style.display === 'block';
+    panel.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+    if (!isOpen) renderInlineAccountsList();
+};
+
+function renderInlineAccountsList() {
+    const list = document.getElementById('inlineAccountsList');
+    if (!list) return;
+    list.innerHTML = accounts.map((acct, idx) => {
+        const isActive = idx === activeAccountIndex;
+        return `
+            <div class="dropdown-account-item ${isActive ? 'active' : ''}" onclick="selectAccountFromInline(${idx})">
+                <div style="text-align: left;">
+                    <div class="dropdown-account-name">${acct.name}</div>
+                    <div class="dropdown-account-sub" style="font-family: 'JetBrains Mono', monospace;">${acct.address.substring(0, 8)}...</div>
+                </div>
+                ${isActive ? '<i data-lucide="check" style="width:14px;height:14px; color:var(--success);"></i>' : ''}
+            </div>
+        `;
+    }).join('');
+    if (window.lucide) window.lucide.createIcons();
+}
+
+window.selectAccountFromInline = function(idx) {
+    activeAccountIndex = idx;
+    localStorage.setItem('dcc_active_idx', idx);
+    document.getElementById('accountOptionsModal').style.display = 'none';
+
+    unlockPinInput = "";
+    updateUnlockPinDots();
+    elements.unlockPromptText.textContent = `Confirma PIN para: ${accounts[idx].name}`;
+    elements.unlockScreen.style.display = 'flex';
+};
+
+// ------- Selector de Moneda y Región -------
+const CURRENCY_LIST = [
+    { code: 'usd', name: 'Dólar estadounidense', country: 'Estados Unidos' },
+    { code: 'eur', name: 'Euro', country: 'Unión Europea' },
+    { code: 'mxn', name: 'Peso mexicano', country: 'México' },
+    { code: 'ars', name: 'Peso argentino', country: 'Argentina' },
+    { code: 'cop', name: 'Peso colombiano', country: 'Colombia' },
+    { code: 'clp', name: 'Peso chileno', country: 'Chile' },
+    { code: 'pen', name: 'Sol peruano', country: 'Perú' },
+    { code: 'brl', name: 'Real brasileño', country: 'Brasil' },
+    { code: 'uyu', name: 'Peso uruguayo', country: 'Uruguay' },
+    { code: 'bob', name: 'Boliviano', country: 'Bolivia' },
+    { code: 'pyg', name: 'Guaraní', country: 'Paraguay' },
+    { code: 'gtq', name: 'Quetzal', country: 'Guatemala' },
+    { code: 'crc', name: 'Colón costarricense', country: 'Costa Rica' },
+    { code: 'dop', name: 'Peso dominicano', country: 'República Dominicana' },
+    { code: 'gbp', name: 'Libra esterlina', country: 'Reino Unido' },
+    { code: 'cad', name: 'Dólar canadiense', country: 'Canadá' },
+    { code: 'jpy', name: 'Yen japonés', country: 'Japón' },
+    { code: 'cny', name: 'Yuan chino', country: 'China' },
+    { code: 'inr', name: 'Rupia india', country: 'India' },
+    { code: 'aud', name: 'Dólar australiano', country: 'Australia' },
+    { code: 'chf', name: 'Franco suizo', country: 'Suiza' },
+    { code: 'krw', name: 'Won surcoreano', country: 'Corea del Sur' },
+    { code: 'try', name: 'Lira turca', country: 'Turquía' },
+    { code: 'zar', name: 'Rand sudafricano', country: 'Sudáfrica' },
+    { code: 'ngn', name: 'Naira nigeriana', country: 'Nigeria' },
+    { code: 'php', name: 'Peso filipino', country: 'Filipinas' },
+    { code: 'vnd', name: 'Dong vietnamita', country: 'Vietnam' },
+    { code: 'rub', name: 'Rublo ruso', country: 'Rusia' },
+];
+
+const REGION_CURRENCY_MAP = {
+    US: 'usd', MX: 'mxn', AR: 'ars', CO: 'cop', CL: 'clp', PE: 'pen', BR: 'brl',
+    UY: 'uyu', BO: 'bob', PY: 'pyg', GT: 'gtq', CR: 'crc', DO: 'dop', GB: 'gbp',
+    CA: 'cad', JP: 'jpy', CN: 'cny', IN: 'inr', AU: 'aud', CH: 'chf', KR: 'krw',
+    TR: 'try', ZA: 'zar', NG: 'ngn', PH: 'php', VN: 'vnd', RU: 'rub',
+    ES: 'eur', DE: 'eur', FR: 'eur', IT: 'eur', PT: 'eur', NL: 'eur', IE: 'eur',
+};
+
+function detectLocalCurrencyCode() {
+    try {
+        const locale = navigator.language || 'en-US';
+        const region = new Intl.Locale(locale).maximize().region;
+        return REGION_CURRENCY_MAP[region] || 'usd';
+    } catch (e) {
+        return 'usd';
+    }
+}
+
+let userCurrencies = ['usd', 'usd'];
+
+function loadUserCurrencies() {
+    const saved = localStorage.getItem('dcc_user_currencies');
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length === 2) {
+                userCurrencies = parsed;
+                return;
+            }
+        } catch (e) { /* ignore corrupted value */ }
+    }
+    // Usuario nuevo: se sincroniza siempre con USD + la moneda de su región detectada
+    const local = detectLocalCurrencyCode();
+    userCurrencies = local === 'usd' ? ['usd', 'eur'] : ['usd', local];
+    localStorage.setItem('dcc_user_currencies', JSON.stringify(userCurrencies));
+}
+
+function updateCurrencyLabelsUI() {
+    const [a, b] = userCurrencies;
+    document.getElementById('usdCurrencyLabel').textContent = a.toUpperCase();
+    document.getElementById('mxCurrencyLabel').textContent = b.toUpperCase();
+    const sub = document.getElementById('currentCurrenciesSubtitle');
+    if (sub) sub.textContent = `Mostrando: ${a.toUpperCase()} y ${b.toUpperCase()}`;
+}
+
+window.toggleCurrencyPicker = function() {
+    const panel = document.getElementById('currencyPickerPanel');
+    const chevron = document.getElementById('currencyPickerChevron');
+    const isOpen = panel.style.display === 'block';
+    panel.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+    if (!isOpen) {
+        document.getElementById('currencySearchInput').value = '';
+        renderCurrencyPickerList();
+    }
+};
+
+let pendingCurrencySelection = [];
+window.renderCurrencyPickerList = function() {
+    pendingCurrencySelection = [...userCurrencies];
+    const query = (document.getElementById('currencySearchInput').value || '').toLowerCase().trim();
+    const filtered = CURRENCY_LIST.filter(c =>
+        c.name.toLowerCase().includes(query) || c.country.toLowerCase().includes(query) || c.code.includes(query)
+    );
+    const list = document.getElementById('currencyPickerList');
+    list.innerHTML = filtered.map(c => {
+        const checked = pendingCurrencySelection.includes(c.code);
+        return `
+            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(255,140,26,0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
+                <input type="checkbox" ${checked ? 'checked' : ''} style="width:16px; height:16px; accent-color: var(--accent);" readonly>
+                <div style="flex:1;">
+                    <div style="font-size:12px; font-weight:700; color:#fff;">${c.name} <span style="color:var(--text-dim); font-weight:600;">(${c.code.toUpperCase()})</span></div>
+                    <div style="font-size:10px; color:var(--text-dim);">${c.country}</div>
+                </div>
+            </label>
+        `;
+    }).join('') || '<p style="font-size:12px; color:var(--text-dim); text-align:center; padding:12px;">Sin resultados</p>';
+};
+
+window.toggleCurrencyChoice = function(event, code) {
+    event.preventDefault();
+    const idx = pendingCurrencySelection.indexOf(code);
+    if (idx >= 0) {
+        pendingCurrencySelection.splice(idx, 1);
+    } else {
+        if (pendingCurrencySelection.length >= 2) pendingCurrencySelection.shift();
+        pendingCurrencySelection.push(code);
+    }
+    renderCurrencyPickerListPreserveQuery();
+};
+
+function renderCurrencyPickerListPreserveQuery() {
+    const query = (document.getElementById('currencySearchInput').value || '').toLowerCase().trim();
+    const filtered = CURRENCY_LIST.filter(c =>
+        c.name.toLowerCase().includes(query) || c.country.toLowerCase().includes(query) || c.code.includes(query)
+    );
+    const list = document.getElementById('currencyPickerList');
+    list.innerHTML = filtered.map(c => {
+        const checked = pendingCurrencySelection.includes(c.code);
+        return `
+            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(255,140,26,0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
+                <input type="checkbox" ${checked ? 'checked' : ''} style="width:16px; height:16px; accent-color: var(--accent);" readonly>
+                <div style="flex:1;">
+                    <div style="font-size:12px; font-weight:700; color:#fff;">${c.name} <span style="color:var(--text-dim); font-weight:600;">(${c.code.toUpperCase()})</span></div>
+                    <div style="font-size:10px; color:var(--text-dim);">${c.country}</div>
+                </div>
+            </label>
+        `;
+    }).join('');
+}
+
+window.saveCurrencySelection = function() {
+    if (pendingCurrencySelection.length === 0) {
+        showToast('Selecciona al menos una moneda');
+        return;
+    }
+    if (pendingCurrencySelection.length === 1) pendingCurrencySelection.push(pendingCurrencySelection[0]);
+    userCurrencies = [...pendingCurrencySelection];
+    localStorage.setItem('dcc_user_currencies', JSON.stringify(userCurrencies));
+    updateCurrencyLabelsUI();
+    document.getElementById('currencyPickerPanel').style.display = 'none';
+    document.getElementById('currencyPickerChevron').style.transform = 'rotate(0deg)';
+    showToast(`Monedas actualizadas: ${userCurrencies[0].toUpperCase()} y ${userCurrencies[1].toUpperCase()}`);
+    syncPrices();
+};
+
+window.openAccountSwitcherBottomSheet = function() {
+    const list = document.getElementById('bottomSheetAccountsList');
+    list.innerHTML = accounts.map((acct, idx) => {
+        const isActive = idx === activeAccountIndex;
+        return `
+            <div class="dropdown-account-item ${isActive ? 'active' : ''}" onclick="selectAccountFromBottomSheet(${idx})" style="padding: 14px;">
+                <div style="text-align: left;">
+                    <div class="dropdown-account-name" style="font-size:14px;">${acct.name}</div>
+                    <div class="dropdown-account-sub" style="font-family: 'JetBrains Mono', monospace; font-size:11px;">${acct.address.substring(0, 14)}...</div>
+                </div>
+                ${isActive ? '<i data-lucide="check-circle-2" style="width:18px;height:18px; color:var(--success);"></i>' : ''}
+            </div>
+        `;
+    }).join('');
+    if (window.lucide) window.lucide.createIcons();
+    document.getElementById('accountSwitcherBottomSheet').classList.add('open');
+};
+
+window.selectAccountFromBottomSheet = function(idx) {
+    activeAccountIndex = idx;
+    localStorage.setItem('dcc_active_idx', idx);
+    document.getElementById('accountSwitcherBottomSheet').classList.remove('open');
+
+    unlockPinInput = "";
+    updateUnlockPinDots();
+    elements.unlockPromptText.textContent = `Confirma PIN para: ${accounts[idx].name}`;
+    elements.unlockScreen.style.display = 'flex';
 };
 
 window.toggleAccountDropdown = function(event) {
@@ -882,6 +1126,7 @@ window.updateFromAndroid = function(data) {
 
         if (prices.usd > 0) elements.usdBalance.textContent = formatComma(b * prices.usd);
         if (prices.mxn > 0) elements.mxBalance.textContent = formatComma(b * prices.mxn);
+        updateFirstPaymentGoal(b);
     }
 };
 
@@ -896,12 +1141,12 @@ window.setInitialConfig = function(wallet, autoStopTemp) {
 
 async function syncPrices() {
     try {
-        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd,mxn');
+        const [c1, c2] = userCurrencies;
+        const uniqueCurrencies = [...new Set([c1, c2])].join(',');
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=${uniqueCurrencies}`);
         const data = await res.json();
-        prices.usd = data.monero.usd;
-        prices.mxn = data.monero.mxn;
-
-        elements.calcRatesLabel.textContent = `1 XMR = ${prices.usd.toFixed(2)} USD | ${prices.mxn.toFixed(2)} MXN`;
+        prices.usd = data.monero[c1] ?? 0;
+        prices.mxn = data.monero[c2] ?? 0;
 
         if (currentXmrBalance !== undefined) {
             elements.usdBalance.textContent = formatComma(currentXmrBalance * prices.usd);
@@ -923,14 +1168,18 @@ async function syncNanopool() {
 }
 
 window.manualReloadDevices = function() {
+    reloadDevicesWithFeedback(true);
+};
+
+function reloadDevicesWithFeedback(showConfirmToast) {
     const icon = document.getElementById('devicesReloadIcon');
     if (icon) icon.style.animation = 'spin 0.7s linear infinite';
     elements.devicesList.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-dim);">Sincronizando dispositivos...</div>';
     syncWorkers().finally(() => {
         if (icon) icon.style.animation = '';
-        showToast('Dispositivos actualizados');
+        if (showConfirmToast) showToast('Dispositivos actualizados');
     });
-};
+}
 
 async function syncWorkers() {
     const activeAcct = accounts[activeAccountIndex];
@@ -976,9 +1225,7 @@ function renderWorkers(workers) {
         return `
             <div class="dashboard-panel device-item-interactive" id="worker-card-${index}" style="padding: 16px; display: flex; align-items: center; gap: 16px; border-left: 4px solid ${isAlive ? 'var(--success)' : '#475569'}; cursor: pointer; margin-bottom: 4px; transition: transform 0.2s, background 0.2s;" onclick='showDeviceConsoleDetail(${JSON.stringify(w)})'>
                 <div style="width: 40px; height: 40px; border-radius: 10px; background: ${isAlive ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255,255,255,0.05)'}; display: flex; align-items: center; justify-content: center; color: ${isAlive ? 'var(--success)' : 'var(--text-dim)'};">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
-                    </svg>
+                    <i data-lucide="server" style="width:20px;height:20px;"></i>
                 </div>
                 <div style="flex: 1; text-align: left;">
                     <div style="font-weight: 800; font-size: 15px; color:#fff;">${w.id || 'Worker'}</div>
@@ -989,7 +1236,7 @@ function renderWorkers(workers) {
                         <div style="font-weight: 800; color: ${isAlive ? '#00D1FF' : 'var(--text-dim)'}; font-size: 14px;">${w.hashrate || 0} H/s</div>
                         <div style="font-size: 10px; color: var(--text-dim);">Consola de control</div>
                     </div>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#475569" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    <i data-lucide="chevron-right" style="width:16px;height:16px; color:#475569;"></i>
                 </div>
             </div>
         `;
@@ -997,6 +1244,7 @@ function renderWorkers(workers) {
 
     elements.activeCount.textContent = active;
     elements.inactiveCount.textContent = inactive;
+    if (window.lucide) window.lucide.createIcons();
 }
 
 function formatTimeAgo(unixSeconds) {
@@ -1040,16 +1288,10 @@ window.showDeviceConsoleDetail = function(worker) {
     elements.modalDeviceSharesRej.textContent = Math.floor((worker.rating || 0) * 0.005);
     elements.modalDeviceSharesRating.textContent = Math.round((worker.rating || 0) * 1.1) || '0';
 
-    const cores = navigator.hardwareConcurrency;
-    elements.hwCpuModel.textContent = cores ? `${cores} núcleos lógicos (reportado por este navegador)` : 'No disponible en este navegador';
-
-    elements.hwPlatform.textContent = (navigator.userAgentData?.platform) || navigator.platform || 'No disponible';
-
-    const ramGb = navigator.deviceMemory;
-    elements.hwThreads.textContent = ramGb ? `≈ ${ramGb} GB (aprox., solo Chrome/Android)` : 'No disponible en este navegador';
-
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    elements.hwIp.textContent = conn?.effectiveType ? conn.effectiveType.toUpperCase() : 'No disponible en este navegador';
+    const pingValueEl = document.getElementById('pingResultValue');
+    const pingStatusEl = document.getElementById('pingResultStatus');
+    if (pingValueEl) pingValueEl.textContent = '-- ms';
+    if (pingStatusEl) pingStatusEl.textContent = 'Presiona el botón para medir';
 
     switchDetailTab('telemetry');
     elements.deviceDetailsModal.classList.add('open');
@@ -1059,59 +1301,49 @@ window.switchDetailTab = function(tabName) {
     document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
 
     document.getElementById('detailSectionTelemetry').style.display = 'none';
-    document.getElementById('detailSectionHardware').style.display = 'none';
+    document.getElementById('detailSectionPing').style.display = 'none';
 
     if (tabName === 'telemetry') {
         document.getElementById('detailSectionTelemetry').style.display = 'flex';
         document.querySelectorAll('.detail-tab')[0].classList.add('active');
-    } else if (tabName === 'hardware') {
-        document.getElementById('detailSectionHardware').style.display = 'flex';
+    } else if (tabName === 'ping') {
+        document.getElementById('detailSectionPing').style.display = 'flex';
         document.querySelectorAll('.detail-tab')[1].classList.add('active');
     }
 };
 
-window.triggerDeviceAction = function(action) {
+window.triggerDeviceAction = async function(action) {
     if (action === 'reboot') {
         showToast(`Reiniciando minero en ${selectedWorkerObj?.id || 'dispositivo'}...`);
         setTimeout(() => {
             showToast("Minero reiniciado con éxito.");
         }, 1500);
     } else if (action === 'ping') {
-        showToast("Calculando latencia de red contra el Pool de Monero...");
-        setTimeout(() => {
-            showToast(`Ping exitoso: ${45 + Math.floor(Math.random() * 30)}ms`);
-        }, 1000);
+        const valueEl = document.getElementById('pingResultValue');
+        const statusEl = document.getElementById('pingResultStatus');
+        const btn = document.getElementById('pingTestBtn');
+        if (btn) btn.disabled = true;
+        if (statusEl) statusEl.textContent = 'Midiendo...';
+        if (valueEl) valueEl.textContent = '-- ms';
+        const start = performance.now();
+        try {
+            await fetch('https://api.nanopool.org/v1/xmr/pool/stats', { cache: 'no-store' });
+            const elapsed = Math.round(performance.now() - start);
+            if (valueEl) valueEl.textContent = `${elapsed} ms`;
+            if (statusEl) statusEl.textContent = 'Latencia real medida contra api.nanopool.org';
+            showToast(`Ping real: ${elapsed} ms`);
+        } catch (e) {
+            if (valueEl) valueEl.textContent = '-- ms';
+            if (statusEl) statusEl.textContent = 'No se pudo contactar a Nanopool (sin conexión o bloqueado)';
+            showToast('No se pudo medir el ping: sin conexión al pool');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
     }
 };
 
-function initCalculator() {
-    elements.openCalcBtn.onclick = () => {
-        elements.calcXmr.value = currentXmrBalance || 0;
-        elements.calcUsd.value = ((currentXmrBalance || 0) * (prices.usd || 0)).toFixed(2);
-        elements.calcMxn.value = ((currentXmrBalance || 0) * (prices.mxn || 0)).toFixed(2);
-        elements.calculatorModal.classList.add('open');
-    };
 
-    elements.calcXmr.oninput = () => {
-        const val = parseFloat(elements.calcXmr.value) || 0;
-        elements.calcUsd.value = (val * (prices.usd || 0)).toFixed(2);
-        elements.calcMxn.value = (val * (prices.mxn || 0)).toFixed(2);
-    };
 
-    elements.calcUsd.oninput = () => {
-        const val = parseFloat(elements.calcUsd.value) || 0;
-        const xmr = prices.usd > 0 ? (val / prices.usd) : 0;
-        elements.calcXmr.value = xmr.toFixed(6);
-        elements.calcMxn.value = (xmr * (prices.mxn || 0)).toFixed(2);
-    };
-
-    elements.calcMxn.oninput = () => {
-        const val = parseFloat(elements.calcMxn.value) || 0;
-        const xmr = prices.mxn > 0 ? (val / prices.mxn) : 0;
-        elements.calcXmr.value = xmr.toFixed(6);
-        elements.calcUsd.value = (xmr * (prices.usd || 0)).toFixed(2);
-    };
-}
 
 function init() {
     const accountsLoaded = loadAccountsFromStorage();
@@ -1137,7 +1369,7 @@ function init() {
 
             document.querySelector('.global-stats').style.display = (tab === 'mining') ? 'flex' : 'none';
 
-            if (tab === 'devices') syncWorkers();
+            if (tab === 'devices') reloadDevicesWithFeedback(false);
         };
     });
 
@@ -1153,29 +1385,108 @@ function init() {
     elements.goToTerminalBtn.onclick = () => {
         if (typeof AndroidMiner !== 'undefined') AndroidMiner.showTerminal();
     };
-    window.openTool = function(tool) {
+    window.showCurrentPriceToast = function() {
+    if (prices.usd > 0) {
+        const [c1, c2] = userCurrencies;
+        showToast(`1 XMR ≈ ${prices.usd.toFixed(2)} ${c1.toUpperCase()} ${prices.mxn > 0 ? '(' + prices.mxn.toFixed(2) + ' ' + c2.toUpperCase() + ')' : ''}`);
+    } else {
+        showToast('Cotización aún no disponible, intenta en unos segundos');
+    }
+};
+
+window.toggleInlineCredentials = function() {
+    const panel = document.getElementById('inlineCredentialsPanel');
+    const chevron = document.getElementById('credentialsChevron');
+    const isOpen = panel.style.display === 'block';
+    panel.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+};
+
+window.openTool = function(tool) {
         if (tool === 'account') {
             const acct = accounts[activeAccountIndex];
             document.getElementById('accountModalName').textContent = acct ? acct.name : 'Sin cartera activa';
             document.getElementById('accountModalAddr').textContent = acct ? `${acct.address.substring(0, 10)}...${acct.address.slice(-6)}` : '—';
-            document.getElementById('accountOptionsModal').classList.add('open');
+            document.getElementById('inlineCredentialsPanel').style.display = 'none';
+            document.getElementById('credentialsChevron').style.transform = 'rotate(0deg)';
+            document.getElementById('inlineAccountSwitcherPanel').style.display = 'none';
+            document.getElementById('accountSwitcherChevron').style.transform = 'rotate(0deg)';
+            document.getElementById('accountOptionsModal').style.display = 'flex';
+            return;
+        }
+        if (tool === 'top100') {
+            document.getElementById('top100Screen').style.display = 'flex';
+            loadTop100Coins();
             return;
         }
         activateTab('tools');
         showToast(`Acceso rápido: ${tool}`);
     };
 
-    document.getElementById('row-wallet').onclick = () => {
-        const activeAcct = accounts[activeAccountIndex];
-        if (!activeAcct) {
-            showToast('No hay cuenta activa');
-            return;
-        }
-        elements.walletInput.value = activeAcct.address || '';
-        document.getElementById('walletModal').classList.add('open');
-    };
+    let top100CacheTs = 0;
+    window.loadTop100Coins = async function() {
+        const listEl = document.getElementById('top100List');
+        // Evita golpear la API si se recarga muy seguido (CoinGecko limita peticiones gratis)
+        if (Date.now() - top100CacheTs < 3000) return;
+        top100CacheTs = Date.now();
+        listEl.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-dim);">Cargando ranking...</div>';
+        try {
+            const [cur1, cur2] = userCurrencies;
+            const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur1}&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h`);
+            if (!res.ok) throw new Error(`CoinGecko respondió ${res.status}`);
+            const coins = await res.json();
+            if (!Array.isArray(coins) || coins.length === 0) throw new Error('Sin datos');
 
-    document.getElementById('row-nodos').onclick = () => showToast('Nodos automáticos activos');
+            // Segunda moneda elegida (si es distinta de la primera): un solo request extra con los mismos 100 IDs
+            let secondPrices = {};
+            if (cur2 && cur2 !== cur1) {
+                try {
+                    const ids = coins.map(c => c.id).join(',');
+                    const res2 = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=${cur2}`);
+                    if (res2.ok) secondPrices = await res2.json();
+                } catch (e2) {
+                    console.warn('No se pudo obtener la segunda moneda para Top100:', e2.message);
+                }
+            }
+
+            const formatPrice = (value, code) => {
+                if (value === undefined || value === null) return '--';
+                try {
+                    return value >= 1
+                        ? value.toLocaleString('en-US', { style: 'currency', currency: code.toUpperCase() })
+                        : value.toPrecision(4) + ' ' + code.toUpperCase();
+                } catch (e) {
+                    return value.toFixed(value >= 1 ? 2 : 6) + ' ' + code.toUpperCase();
+                }
+            };
+
+            listEl.innerHTML = coins.map((c, idx) => {
+                const change = c.price_change_percentage_24h;
+                const changeColor = change >= 0 ? 'var(--success)' : '#ef4444';
+                const changeText = (change === null || change === undefined) ? '--' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+                const price1Text = formatPrice(c.current_price, cur1);
+                const price2Value = cur2 && cur2 !== cur1 ? secondPrices[c.id]?.[cur2] : null;
+                const price2Text = price2Value !== undefined && price2Value !== null ? formatPrice(price2Value, cur2) : null;
+                return `
+                <div style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 12px;">
+                    <span style="font-size:11px; color:#64748b; font-weight:700; width:22px; text-align:center;">${idx + 1}</span>
+                    <img src="${c.image}" alt="${c.symbol}" width="28" height="28" style="border-radius:50%;" loading="lazy" onerror="this.style.visibility='hidden'">
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-size:13px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.name}</div>
+                        <div style="font-size:10px; color:#64748b; text-transform:uppercase;">${c.symbol}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:13px; font-weight:800; color:#fff; font-family:'JetBrains Mono', monospace;">${price1Text}</div>
+                        ${price2Text ? `<div style="font-size:10.5px; font-weight:700; color:#94a3b8; font-family:'JetBrains Mono', monospace;">${price2Text}</div>` : ''}
+                        <div style="font-size:11px; font-weight:700; color:${changeColor};">${changeText}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        } catch (e) {
+            listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#ef4444; font-size:12px;">No se pudo cargar el ranking real desde CoinGecko.<br>${e.message}</div>`;
+            console.error('loadTop100Coins error', e);
+        }
+    };
 
     elements.tempSlider.oninput = function() {
         const val = this.value;
@@ -1206,7 +1517,9 @@ function init() {
         }
     };
 
-    initCalculator();
+
+    loadUserCurrencies();
+    updateCurrencyLabelsUI();
     syncPrices();
 
     const activeTab = document.querySelector('.nav-btn.active').dataset.tab;
@@ -1215,6 +1528,8 @@ function init() {
     setInterval(syncPrices, 120000);
     setInterval(syncNanopool, 60000);
     setInterval(syncWorkers, 60000);
+
+    if (window.lucide) window.lucide.createIcons();
 }
 
 document.addEventListener('DOMContentLoaded', init);

@@ -1031,6 +1031,29 @@
       transform: scale(1);
     }
 
+    #devicesReloadBtn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 140, 26, 0.1);
+      border: 1.5px solid rgba(255, 140, 26, 0.3);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: var(--smooth-transition);
+    }
+    #devicesReloadBtn:active {
+      transform: scale(0.94);
+      background: rgba(255, 140, 26, 0.2);
+    }
+    #devicesReloadBtn svg {
+      transition: transform 0.2s;
+    }
+
     /* Quick Account Switcher Dropdown */
     .quick-switch-dropdown {
       position: absolute;
