@@ -435,3 +435,11 @@ img, svg, canvas, video { max-width: 100%; }
 .panel {
   border-top: 2px solid var(--dcx-copper-line) !important;
 }
+
+/* Copper on onboarding cards */
+.onboarding-card-action {
+  border-left: 2px solid var(--dcx-copper-ink) !important;
+}
+.onboarding-trust-item svg {
+  color: var(--dcx-copper-ink) !important;
+}
