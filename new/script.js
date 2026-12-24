@@ -20,7 +20,7 @@ function updateFirstPaymentGoal(balanceXmr) {
     if (balanceXmr >= FIRST_PAYMENT_GOAL_XMR) {
         title.textContent = '¡Meta alcanzada!';
         subtext.textContent = `Ya juntaste ${balanceXmr.toFixed(6)} XMR — puedes retirar tu primera paga.`;
-        if (panel) panel.style.borderColor = 'rgba(16,185,129,0.35)';
+        if (panel) panel.style.borderColor = 'rgba(31, 102, 168, 0.35)';
     } else {
         const missing = Math.max(0, FIRST_PAYMENT_GOAL_XMR - balanceXmr);
         title.textContent = 'Recibe tu primera paga';
@@ -746,7 +746,7 @@ async function syncRealChainBalance() {
     const dot = document.getElementById('balanceStatusDot');
     try {
         if (badge) { badge.textContent = '● Consultando red Monero...'; badge.classList.add('stale'); }
-        if (dot) { dot.style.background = '#f59e0b'; dot.title = 'Consultando red Monero...'; }
+        if (dot) { dot.style.background = '#8a5a3e'; dot.title = 'Consultando red Monero...'; }
         const data = await window.MoneroWalletService.getRealBalanceViewOnly({
             address: acct.address,
             viewKey: acct.viewKey,
@@ -759,16 +759,16 @@ async function syncRealChainBalance() {
         if (badge) { badge.textContent = '● Saldo real verificado en la red Monero'; badge.classList.remove('stale'); }
         if (dot) {
             if (data.unlockedXmr >= FIRST_PAYMENT_GOAL_XMR) {
-                dot.style.background = '#10b981';
+                dot.style.background = '#1f66a8';
                 dot.title = 'Saldo real verificado — ¡meta de 0.01 XMR alcanzada!';
             } else {
-                dot.style.background = '#3b82f6';
+                dot.style.background = '#6db8ff';
                 dot.title = 'Saldo real verificado — aún no alcanzas la meta de 0.01 XMR';
             }
         }
     } catch (e) {
         if (badge) { badge.textContent = '● No se pudo verificar en cadena (usando último dato conocido)'; badge.classList.add('stale'); }
-        if (dot) { dot.style.background = '#ef4444'; dot.title = 'No se pudo verificar en cadena (usando último dato conocido)'; }
+        if (dot) { dot.style.background = '#ff6257'; dot.title = 'No se pudo verificar en cadena (usando último dato conocido)'; }
         console.error('syncRealChainBalance error', e);
     }
 }
@@ -933,7 +933,7 @@ window.renderCurrencyPickerList = function() {
     list.innerHTML = filtered.map(c => {
         const checked = pendingCurrencySelection.includes(c.code);
         return `
-            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(255,140,26,0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
+            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(201, 149, 120, 0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
                 <input type="checkbox" ${checked ? 'checked' : ''} style="width:16px; height:16px; accent-color: var(--accent);" readonly>
                 <div style="flex:1;">
                     <div style="font-size:12px; font-weight:700; color:#fff;">${c.name} <span style="color:var(--text-dim); font-weight:600;">(${c.code.toUpperCase()})</span></div>
@@ -965,7 +965,7 @@ function renderCurrencyPickerListPreserveQuery() {
     list.innerHTML = filtered.map(c => {
         const checked = pendingCurrencySelection.includes(c.code);
         return `
-            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(255,140,26,0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
+            <label style="display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:10px; cursor:pointer; background:${checked ? 'rgba(201, 149, 120, 0.1)' : 'transparent'};" onclick="toggleCurrencyChoice(event, '${c.code}')">
                 <input type="checkbox" ${checked ? 'checked' : ''} style="width:16px; height:16px; accent-color: var(--accent);" readonly>
                 <div style="flex:1;">
                     <div style="font-size:12px; font-weight:700; color:#fff;">${c.name} <span style="color:var(--text-dim); font-weight:600;">(${c.code.toUpperCase()})</span></div>
@@ -1065,12 +1065,12 @@ document.addEventListener('click', function() {
 
 function updateMiningUI(mining) {
     isMiningLocal = mining;
-    const blueGrad = 'linear-gradient(135deg, #00D1FF, #0077FF)';
+    const blueGrad = 'linear-gradient(135deg, #1f66a8, #1f66a8)';
     const darkGrad = '#333';
 
     if (isMiningLocal) {
         elements.miningBtn.style.background = blueGrad;
-        elements.miningBtn.style.boxShadow = '0 0 30px rgba(0, 209, 255, 0.6)';
+        elements.miningBtn.style.boxShadow = '0 0 30px rgba(31, 102, 168, 0.6)';
         elements.miningBtn.style.borderRadius = '32px';
         elements.miningBtnText.textContent = 'DETENER';
         elements.goToTerminalBtn.style.display = 'block';
@@ -1223,8 +1223,8 @@ function renderWorkers(workers) {
         if (isAlive) active++; else inactive++;
 
         return `
-            <div class="dashboard-panel device-item-interactive" id="worker-card-${index}" style="padding: 16px; display: flex; align-items: center; gap: 16px; border-left: 4px solid ${isAlive ? 'var(--success)' : '#475569'}; cursor: pointer; margin-bottom: 4px; transition: transform 0.2s, background 0.2s;" onclick='showDeviceConsoleDetail(${JSON.stringify(w)})'>
-                <div style="width: 40px; height: 40px; border-radius: 10px; background: ${isAlive ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255,255,255,0.05)'}; display: flex; align-items: center; justify-content: center; color: ${isAlive ? 'var(--success)' : 'var(--text-dim)'};">
+            <div class="dashboard-panel device-item-interactive" id="worker-card-${index}" style="padding: 16px; display: flex; align-items: center; gap: 16px; border-left: 4px solid ${isAlive ? 'var(--success)' : '#4a5767'}; cursor: pointer; margin-bottom: 4px; transition: transform 0.2s, background 0.2s;" onclick='showDeviceConsoleDetail(${JSON.stringify(w)})'>
+                <div style="width: 40px; height: 40px; border-radius: 10px; background: ${isAlive ? 'rgba(31, 102, 168, 0.1)' : 'rgba(255,255,255,0.05)'}; display: flex; align-items: center; justify-content: center; color: ${isAlive ? 'var(--success)' : 'var(--text-dim)'};">
                     <i data-lucide="server" style="width:20px;height:20px;"></i>
                 </div>
                 <div style="flex: 1; text-align: left;">
@@ -1233,10 +1233,10 @@ function renderWorkers(workers) {
                 </div>
                 <div style="text-align: right; display: flex; align-items: center; gap: 8px;">
                     <div style="text-align: right;">
-                        <div style="font-weight: 800; color: ${isAlive ? '#00D1FF' : 'var(--text-dim)'}; font-size: 14px;">${w.hashrate || 0} H/s</div>
+                        <div style="font-weight: 800; color: ${isAlive ? '#1f66a8' : 'var(--text-dim)'}; font-size: 14px;">${w.hashrate || 0} H/s</div>
                         <div style="font-size: 10px; color: var(--text-dim);">Consola de control</div>
                     </div>
-                    <i data-lucide="chevron-right" style="width:16px;height:16px; color:#475569;"></i>
+                    <i data-lucide="chevron-right" style="width:16px;height:16px; color:#4a5767;"></i>
                 </div>
             </div>
         `;
@@ -1273,7 +1273,7 @@ window.showDeviceConsoleDetail = function(worker) {
             ? `ÚLTIMO SHARE: ${formatTimeAgo(lastShareTs)}`
             : 'ÚLTIMO SHARE: sin datos';
     } else {
-        elements.modalDeviceStatusDot.style.background = '#475569';
+        elements.modalDeviceStatusDot.style.background = '#4a5767';
         elements.modalDeviceStatusDot.style.boxShadow = 'none';
         elements.modalDeviceStatusText.textContent = 'DESCONECTADO / INACTIVO';
         elements.modalDeviceStatusText.style.color = 'var(--text-dim)';
@@ -1462,28 +1462,28 @@ window.openTool = function(tool) {
 
             listEl.innerHTML = coins.map((c, idx) => {
                 const change = c.price_change_percentage_24h;
-                const changeColor = change >= 0 ? 'var(--success)' : '#ef4444';
+                const changeColor = change >= 0 ? 'var(--success)' : '#ff6257';
                 const changeText = (change === null || change === undefined) ? '--' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
                 const price1Text = formatPrice(c.current_price, cur1);
                 const price2Value = cur2 && cur2 !== cur1 ? secondPrices[c.id]?.[cur2] : null;
                 const price2Text = price2Value !== undefined && price2Value !== null ? formatPrice(price2Value, cur2) : null;
                 return `
                 <div style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 12px;">
-                    <span style="font-size:11px; color:#64748b; font-weight:700; width:22px; text-align:center;">${idx + 1}</span>
+                    <span style="font-size:11px; color:#4a5767; font-weight:700; width:22px; text-align:center;">${idx + 1}</span>
                     <img src="${c.image}" alt="${c.symbol}" width="28" height="28" style="border-radius:50%;" loading="lazy" onerror="this.style.visibility='hidden'">
                     <div style="flex:1; min-width:0;">
                         <div style="font-size:13px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.name}</div>
-                        <div style="font-size:10px; color:#64748b; text-transform:uppercase;">${c.symbol}</div>
+                        <div style="font-size:10px; color:#4a5767; text-transform:uppercase;">${c.symbol}</div>
                     </div>
                     <div style="text-align:right;">
                         <div style="font-size:13px; font-weight:800; color:#fff; font-family:'JetBrains Mono', monospace;">${price1Text}</div>
-                        ${price2Text ? `<div style="font-size:10.5px; font-weight:700; color:#94a3b8; font-family:'JetBrains Mono', monospace;">${price2Text}</div>` : ''}
+                        ${price2Text ? `<div style="font-size:10.5px; font-weight:700; color:#9aa6b6; font-family:'JetBrains Mono', monospace;">${price2Text}</div>` : ''}
                         <div style="font-size:11px; font-weight:700; color:${changeColor};">${changeText}</div>
                     </div>
                 </div>`;
             }).join('');
         } catch (e) {
-            listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#ef4444; font-size:12px;">No se pudo cargar el ranking real desde CoinGecko.<br>${e.message}</div>`;
+            listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#ff6257; font-size:12px;">No se pudo cargar el ranking real desde CoinGecko.<br>${e.message}</div>`;
             console.error('loadTop100Coins error', e);
         }
     };

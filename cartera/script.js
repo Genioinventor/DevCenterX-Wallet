@@ -199,24 +199,24 @@ const elements = {
         const list = document.getElementById('walletsModalList');
         list.innerHTML = '';
         if (!accounts.length) {
-            list.innerHTML = '<div style="text-align:center;color:#64748b;padding:32px 0;font-size:14px;">No tienes carteras configuradas.<br>Toca <b style="color:#FF8C1A;">+ Agregar Cartera</b> para comenzar.</div>';
+            list.innerHTML = '<div style="text-align:center;color:#4a5767;padding:32px 0;font-size:14px;">No tienes carteras configuradas.<br>Toca <b style="color:#c99578;">+ Agregar Cartera</b> para comenzar.</div>';
             return;
         }
         accounts.forEach((acct, idx) => {
             const isActive = idx === activeAccountIndex;
             const div = document.createElement('div');
-            div.style.cssText = `display:flex;align-items:center;gap:14px;background:${isActive ? 'rgba(255,140,26,0.08)' : '#111827'};border:1.5px solid ${isActive ? 'rgba(255,140,26,0.4)' : 'rgba(255,255,255,0.06)'};border-radius:16px;padding:14px 16px;cursor:pointer;`;
+            div.style.cssText = `display:flex;align-items:center;gap:14px;background:${isActive ? 'rgba(201, 149, 120, 0.08)' : '#111823'};border:1.5px solid ${isActive ? 'rgba(201, 149, 120, 0.4)' : 'rgba(255,255,255,0.06)'};border-radius:16px;padding:14px 16px;cursor:pointer;`;
             div.innerHTML = `
-              <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,140,26,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FF8C1A" stroke-width="2"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><circle cx="18" cy="12" r="2"/></svg>
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(201, 149, 120, 0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c99578" stroke-width="2"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><circle cx="18" cy="12" r="2"/></svg>
               </div>
               <div style="flex:1;min-width:0;">
-                <div style="font-size:15px;font-weight:700;color:#f1f5f9;">${acct.name || 'Cartera ' + (idx+1)}</div>
-                <div style="font-size:11px;color:#64748b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'JetBrains Mono',monospace;">${(acct.address || '—').slice(0, 22)}…</div>
+                <div style="font-size:15px;font-weight:700;color:#fbfcfe;">${acct.name || 'Cartera ' + (idx+1)}</div>
+                <div style="font-size:11px;color:#4a5767;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'JetBrains Mono',monospace;">${(acct.address || '—').slice(0, 22)}…</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                ${isActive ? '<span style="font-size:10px;font-weight:800;color:#FF8C1A;background:rgba(255,140,26,0.12);border-radius:20px;padding:3px 10px;">ACTIVA</span>' : ''}
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#475569" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                ${isActive ? '<span style="font-size:10px;font-weight:800;color:#c99578;background:rgba(201, 149, 120, 0.12);border-radius:20px;padding:3px 10px;">ACTIVA</span>' : ''}
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4a5767" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
               </div>
             `;
             div.onclick = () => wmOpenDetail(idx);

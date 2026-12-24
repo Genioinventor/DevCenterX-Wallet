@@ -1,21 +1,21 @@
 :root {
-    --bg: #0d1222;
-    --bg-2: #070a14;
-    --card: #111827;
-    --card-2: #161f32;
+    --bg: #111823;
+    --bg-2: #0a0f16;
+    --card: #111823;
+    --card-2: #192331;
     --border: rgba(255,255,255,0.06);
-    --accent: #ff8c1a;
-    --accent-dim: rgba(255,140,26,0.12);
-    --accent-grad: linear-gradient(135deg, #ff8c1a, #e65c00);
-    --red: #ef4444;
-    --green: #10b981;
-    --blue: #818cf8;
-    --pink: #ec4899;
-    --text: #f3f5f9;
-    --dim: #94a3b8;
-    --faint: #475569;
-    --input-bg: #161f32;
-    --input-border: #222d4a;
+    --accent: #c99578;
+    --accent-dim: rgba(201, 149, 120, 0.12);
+    --accent-grad: linear-gradient(135deg, #c99578, #b3261e);
+    --red: #ff6257;
+    --green: #1f66a8;
+    --blue: #6db8ff;
+    --pink: #ff6257;
+    --text: #fbfcfe;
+    --dim: #9aa6b6;
+    --faint: #4a5767;
+    --input-bg: #192331;
+    --input-border: #273140;
     --radius: 18px;
     --radius-sm: 12px;
 }
@@ -33,7 +33,7 @@ html, body {
 /* ── HEADER ── */
 .header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(7,10,20,0.92);
+    background: rgba(10, 15, 22, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
@@ -69,8 +69,8 @@ html, body {
 
 /* ── TOOL CARD (featured) ── */
 .tool-featured {
-    background: linear-gradient(135deg, #131b31 0%, #0d1425 100%);
-    border: 1.5px solid rgba(255,140,26,0.2);
+    background: linear-gradient(135deg, #192331 0%, #111823 100%);
+    border: 1.5px solid rgba(201, 149, 120, 0.2);
     border-radius: 22px;
     padding: 24px 22px;
     margin-bottom: 16px;
@@ -85,11 +85,11 @@ html, body {
     top: -40px; right: -40px;
     width: 120px; height: 120px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,140,26,0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(201, 149, 120, 0.12) 0%, transparent 70%);
     pointer-events: none;
 }
 .tool-featured:active { transform: scale(0.98); }
-.tool-featured:hover { border-color: rgba(255,140,26,0.4); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+.tool-featured:hover { border-color: rgba(201, 149, 120, 0.4); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
 .tool-featured-icon {
     width: 50px; height: 50px;
     border-radius: 14px;
@@ -177,7 +177,7 @@ html, body {
 .panel {
     width: 100%; max-width: 520px;
     margin: 0 auto;
-    background: #0d1425;
+    background: #111823;
     border-radius: 28px 28px 0 0;
     padding: 28px 24px 48px;
     transform: translateY(100%);
@@ -240,7 +240,7 @@ html, body {
     transition: all 0.2s;
 }
 .btn:active { transform: scale(0.97); opacity: 0.9; }
-.btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 6px 20px rgba(255,140,26,0.28); }
+.btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 6px 20px rgba(201, 149, 120, 0.28); }
 .btn-ghost { background: transparent; border: 1.5px solid var(--border); color: var(--dim); margin-top: 10px; }
 .btn-sm {
     padding: 10px 18px; border-radius: 10px;
@@ -250,7 +250,7 @@ html, body {
 }
 .btn-sm:active { transform: scale(0.96); }
 .btn-sm-accent { background: var(--accent-dim); color: var(--accent); }
-.btn-sm-accent:hover { background: rgba(255,140,26,0.2); }
+.btn-sm-accent:hover { background: rgba(201, 149, 120, 0.2); }
 
 /* ── COPY ROW ── */
 .copy-row { display: flex; gap: 8px; align-items: flex-start; }
@@ -276,7 +276,7 @@ html, body {
 #toast {
     position: fixed; bottom: 28px; left: 50%;
     transform: translateX(-50%) translateY(16px);
-    background: #1e293b;
+    background: #192331;
     border: 1px solid rgba(255,255,255,0.1);
     color: #fff; padding: 11px 22px;
     border-radius: 30px; font-size: 13px; font-weight: 600;
@@ -284,8 +284,8 @@ html, body {
     z-index: 9999; white-space: nowrap; pointer-events: none;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-#toast.ok  { background: rgba(16,185,129,0.9); }
-#toast.err { background: rgba(239,68,68,0.9); }
+#toast.ok  { background: rgba(31, 102, 168, 0.9); }
+#toast.err { background: rgba(255, 98, 87, 0.9); }
 
 /* ── DIVIDER ── */
 .divider { height: 1px; background: var(--border); margin: 6px 0 16px; }
@@ -293,8 +293,8 @@ html, body {
 /* ── TOOLX FEATURED CARD (Modo Finanzas) ── */
 .toolx-featured-card {
     position: relative;
-    background: rgba(255,140,26,0.06);
-    border: 2px solid rgba(255,140,26,0.55);
+    background: rgba(201, 149, 120, 0.06);
+    border: 2px solid rgba(201, 149, 120, 0.55);
     border-radius: 20px;
     padding: 20px 20px 18px;
     margin-bottom: 16px;
@@ -305,7 +305,7 @@ html, body {
 .toolx-featured-card:active { transform: scale(0.98); }
 .toolx-nuevo-badge {
     position: absolute; top: 0; right: 0;
-    background: #FF8C1A; color: #fff;
+    background: #c99578; color: #fff;
     font-size: 10px; font-weight: 900;
     letter-spacing: 1px;
     padding: 6px 14px 5px 18px;
@@ -315,7 +315,7 @@ html, body {
 .toolx-featured-icon {
     width: 52px; height: 52px;
     border-radius: 16px;
-    background: rgba(255,140,26,0.12);
+    background: rgba(201, 149, 120, 0.12);
     display: flex; align-items: center; justify-content: center;
 }
 
@@ -327,27 +327,27 @@ html, body {
     margin-bottom: 16px;
 }
 .toolx-card {
-    background: #111827;
+    background: #111823;
     border: 1.5px solid rgba(255,255,255,0.06);
     border-radius: 18px;
     padding: 18px 14px 16px;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.2s ease;
 }
-.toolx-card:active { transform: scale(0.97); background: #1a2235; }
+.toolx-card:active { transform: scale(0.97); background: #192331; }
 .toolx-card-icon {
     width: 42px; height: 42px;
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 12px;
 }
-.toolx-card-title { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
-.toolx-card-sub { font-size: 11px; color: #64748b; font-weight: 500; }
+.toolx-card-title { font-size: 15px; font-weight: 700; color: #fbfcfe; margin-bottom: 4px; }
+.toolx-card-sub { font-size: 11px; color: #4a5767; font-weight: 500; }
 
 /* ── TOOLX SETTINGS ROW ── */
 .toolx-settings-row {
     display: flex; align-items: center; gap: 14px;
-    background: #111827;
+    background: #111823;
     border: 1.5px solid rgba(255,255,255,0.06);
     border-radius: 18px;
     padding: 16px 18px;
@@ -355,11 +355,11 @@ html, body {
     transition: background 0.2s ease;
     margin-bottom: 12px;
 }
-.toolx-settings-row:active { background: #1a2235; }
+.toolx-settings-row:active { background: #192331; }
 .toolx-settings-icon {
     width: 40px; height: 40px;
     border-radius: 12px;
-    background: rgba(148,163,184,0.1);
+    background: rgba(154, 166, 182, 0.1);
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
 }
@@ -386,7 +386,7 @@ html, body {
     transform: translateX(-50%);
     width: calc(100% - 32px);
     max-width: 520px;
-    background: rgba(13, 18, 34, 0.95);
+    background: rgba(17, 24, 35, 0.95);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);

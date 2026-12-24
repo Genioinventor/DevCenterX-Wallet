@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=9">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <meta name="theme-color" content="#0a0f16" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
-  <link rel="stylesheet" href="../devcenterx-theme.css">
+  <link rel="stylesheet" href="../devcenterx-theme.css?v=9">
 </head>
 <body>
 
@@ -173,7 +173,7 @@
               <button class="pin-btn" onclick="pressSetupPin(9)">9</button>
               <button class="pin-btn" onclick="clearSetupPin()" style="font-size: 13px; color: var(--text-dim); background: transparent; border: none;">CLEAR</button>
               <button class="pin-btn" onclick="pressSetupPin(0)">0</button>
-              <button class="pin-btn" onclick="confirmSetupWallet()" style="font-size: 13px; color: var(--success); font-weight: 800; background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3);">OK</button>
+              <button class="pin-btn" onclick="confirmSetupWallet()" style="font-size: 13px; color: var(--success); font-weight: 800; background: rgba(31, 102, 168, 0.1); border-color: rgba(31, 102, 168, 0.3);">OK</button>
             </div>
           </div>
         </div>
@@ -241,13 +241,13 @@
       <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 24px; max-width: 250px;" id="cryptoLoaderSub">Derivando claves criptográficas de seguridad local...</p>
       
       <!-- Derivation terminal feedback -->
-      <div style="width: 100%; max-width: 320px; background: #000; border: 1.5px solid var(--blue-circle-border); border-radius: 14px; padding: 15px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5; color: #00D1FF; height: 140px; overflow-y: auto;" id="cryptoLoaderTerminal">
+      <div style="width: 100%; max-width: 320px; background: #000; border: 1.5px solid var(--blue-circle-border); border-radius: 14px; padding: 15px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5; color: #1f66a8; height: 140px; overflow-y: auto;" id="cryptoLoaderTerminal">
         <div>> Cryptographic Core Engine v2.5...</div>
       </div>
     </div>
   </div>
 
-  <div class="setup-screen" id="unlockScreen" style="background: radial-gradient(circle at center, #101626 0%, #03050c 100%); z-index: 520;">
+  <div class="setup-screen" id="unlockScreen" style="background: radial-gradient(circle at center, #111823 0%, #0a0f16 100%); z-index: 520;">
     <div class="starry-background"></div>
     <div style="display: flex; flex-direction: column; align-items: center; margin-top: 60px;">
       <svg viewBox="0 0 100 100" style="width: 60px; height: 60px; color: var(--accent); margin-bottom: 20px; animation: float-gentle 4s ease-in-out infinite;">
@@ -262,7 +262,7 @@
         <span class="pin-dot"></span>
         <span class="pin-dot"></span>
       </div>
-      <div id="unlockPinIndicator" style="font-size: 12px; color: #94a3b8; margin-top: 12px; letter-spacing: 0.12em;">PIN ingresado: <span id="unlockPinDisplay">----</span></div>
+      <div id="unlockPinIndicator" style="font-size: 12px; color: #9aa6b6; margin-top: 12px; letter-spacing: 0.12em;">PIN ingresado: <span id="unlockPinDisplay">----</span></div>
 
       <div class="pin-pad" style="margin-top: 30px;">
         <button class="pin-btn" onclick="pressUnlockPin(1)">1</button>
@@ -300,7 +300,7 @@
           <!-- Loaded dynamically -->
         </div>
         <div style="border-top: 1px solid var(--blue-circle-border); margin-top: 6px; padding-top: 6px;">
-          <div class="dropdown-account-item" onclick="importNewAccount()" style="background: rgba(255, 140, 26, 0.1); border: 1.5px dashed rgba(255, 140, 26, 0.3);">
+          <div class="dropdown-account-item" onclick="importNewAccount()" style="background: rgba(201, 149, 120, 0.1); border: 1.5px dashed rgba(201, 149, 120, 0.3);">
             <span style="font-size: 12px; font-weight: 700; color: var(--accent);">+ Importar cuenta</span>
           </div>
         </div>
@@ -311,7 +311,7 @@
             <i data-lucide="plus" style="width:12px;height:12px;"></i>
             <span id="globalTemp">--°C</span>
           </div>
-          <div class="stat-item" style="color: #00D1FF;">
+          <div class="stat-item" style="color: #1f66a8;">
             <i data-lucide="square" style="width:12px;height:12px;"></i>
             <span id="globalRam">--%</span>
           </div>
@@ -339,7 +339,7 @@
                 </button>
             </div>
 
-            <button id="goToTerminalBtn" style="display: none; margin-top: 30px; background: rgba(0, 163, 255, 0.15); border: 1.5px solid #00D1FF; color: #00D1FF; padding: 12px 24px; border-radius: 14px; font-weight: 800; font-size: 13px; cursor: pointer; transition: var(--smooth-transition);">
+            <button id="goToTerminalBtn" style="display: none; margin-top: 30px; background: rgba(31, 102, 168, 0.15); border: 1.5px solid #1f66a8; color: #1f66a8; padding: 12px 24px; border-radius: 14px; font-weight: 800; font-size: 13px; cursor: pointer; transition: var(--smooth-transition);">
                 ABRIR TERMINAL DE EVENTOS
             </button>
 
@@ -354,7 +354,7 @@
                 </div>
                 <div class="dashboard-panel" style="padding: 12px; text-align: center;">
                     <div style="font-size: 9px; color: var(--text-dim); font-weight: 700;">HASHRATE</div>
-                    <div id="hashrateDisplay" style="font-size: 16px; font-weight: 800; color: #00D1FF; margin-top: 2px;">0.00 H/s</div>
+                    <div id="hashrateDisplay" style="font-size: 16px; font-weight: 800; color: #1f66a8; margin-top: 2px;">0.00 H/s</div>
                 </div>
                 <div class="dashboard-panel" style="padding: 12px; text-align: center;">
                     <div style="font-size: 9px; color: var(--text-dim); font-weight: 700;">SHARES (A/R)</div>
@@ -365,7 +365,7 @@
             <div class="dashboard-panel" style="width: 100%; margin-top: 16px; padding: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <div class="row-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; width:34px; height:34px;">
+                        <div class="row-icon" style="background: rgba(255, 98, 87, 0.15); color: #ff6257; width:34px; height:34px;">
                             <i data-lucide="thermometer" style="width:16px;height:16px;"></i>
                         </div>
                         <span class="row-label" style="font-size:13px;">Protección térmica</span>
@@ -378,7 +378,7 @@
                         <span>MÁX: 70°C</span>
                     </div>
                     <input type="range" id="tempSlider" class="custom-slider" min="20" max="70" value="47">
-                    <p style="font-size: 10px; color: #475569; margin-top: 10px; font-weight: 600;">El minero se detendrá si el dispositivo supera este límite.</p>
+                    <p style="font-size: 10px; color: #4a5767; margin-top: 10px; font-weight: 600;">El minero se detendrá si el dispositivo supera este límite.</p>
                 </div>
             </div>
 
@@ -401,7 +401,7 @@
 
           <!-- Puntito de estado de verificación de saldo: verde=verificado, rojo=error, naranja=consultando. Al presionarlo muestra la cotización actual. -->
           <div style="position: absolute; top: 26px; right: 24px; cursor: pointer;" onclick="showCurrentPriceToast()">
-            <span id="balanceStatusDot" title="Sin verificar aún" style="display:block; width:13px; height:13px; border-radius:50%; background:#64748b; border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 0 6px rgba(0,0,0,0.4);"></span>
+            <span id="balanceStatusDot" title="Sin verificar aún" style="display:block; width:13px; height:13px; border-radius:50%; background:#4a5767; border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 0 6px rgba(0,0,0,0.4);"></span>
           </div>
 
           <div class="card-label" id="cardWalletAccountName">Primary account</div>
@@ -425,7 +425,7 @@
                 <span id="firstPaymentGoalPercent" style="font-size:11px; font-weight:700; color: var(--accent);">0%</span>
             </div>
             <div style="width:100%; background: rgba(255,255,255,0.06); border-radius: 20px; height: 8px; overflow:hidden;">
-                <div id="firstPaymentGoalBar" style="height:100%; width:0%; background: linear-gradient(90deg, var(--accent), #ffb066); border-radius:20px; transition: width 0.5s ease;"></div>
+                <div id="firstPaymentGoalBar" style="height:100%; width:0%; background: linear-gradient(90deg, var(--accent), #c99578); border-radius:20px; transition: width 0.5s ease;"></div>
             </div>
             <div style="font-size:11px; color: var(--text-dim); margin-top: 8px;" id="firstPaymentGoalSubtext">Acumula 0.01 XMR para desbloquear tu primer retiro</div>
         </div>
@@ -452,9 +452,9 @@
                 <div style="font-size: 10px; color: var(--text-dim); font-weight: 800;">ACTIVOS</div>
                 <div id="activeCount" style="font-size: 20px; font-weight: 800; color: var(--success);">0</div>
             </div>
-            <div class="dashboard-panel" style="flex: 1; padding: 16px; text-align: center; border-left: 4px solid #475569;">
+            <div class="dashboard-panel" style="flex: 1; padding: 16px; text-align: center; border-left: 4px solid #4a5767;">
                 <div style="font-size: 10px; color: var(--text-dim); font-weight: 800;">INACTIVOS</div>
-                <div id="inactiveCount" style="font-size: 20px; font-weight: 800; color: #94a3b8;">0</div>
+                <div id="inactiveCount" style="font-size: 20px; font-weight: 800; color: #9aa6b6;">0</div>
             </div>
         </div>
 
@@ -502,7 +502,7 @@
 
         <!-- Fila de Cuenta: muestra la cartera activa y despliega el menú de cambiar/añadir cuentas -->
         <div class="settings-row" id="toolsAccountRow" onclick="openAccountSwitcherBottomSheet()" style="margin-top: 0; cursor: pointer;">
-          <div class="row-icon" style="background: rgba(99,102,241,0.15); color: #818cf8;">
+          <div class="row-icon" style="background: rgba(109, 184, 255, 0.15); color: #6db8ff;">
             <i data-lucide="contact" style="width:18px;height:18px;"></i>
           </div>
           <div style="flex: 1;">
@@ -513,7 +513,7 @@
         </div>
 
         <div class="settings-row" onclick="toggleCurrencyPicker()" style="margin-top: 8px; cursor: pointer;">
-          <div class="row-icon" style="background: rgba(16,185,129,0.15); color: var(--success);">
+          <div class="row-icon" style="background: rgba(31, 102, 168, 0.15); color: var(--success);">
             <i data-lucide="globe" style="width:18px;height:18px;"></i>
           </div>
           <div style="flex: 1;">
@@ -533,12 +533,12 @@
         </div>
 
         <div class="tools-footer-row" style="margin-top: 16px;">
-          <p style="font-size: 11px; color: #475569; text-align: center;">Cambiar PIN, ver claves o cerrar sección: entra al ícono <strong>Cuenta</strong> arriba.</p>
+          <p style="font-size: 11px; color: #4a5767; text-align: center;">Cambiar PIN, ver claves o cerrar sección: entra al ícono <strong>Cuenta</strong> arriba.</p>
         </div>
       </section>
 
       <!-- Modal: Cambiar PIN de la cuenta activa -->
-      <div class="setup-screen" id="changePinModal" style="display:none; z-index: 530; background: radial-gradient(circle at center, #101626 0%, #03050c 100%);">
+      <div class="setup-screen" id="changePinModal" style="display:none; z-index: 530; background: radial-gradient(circle at center, #111823 0%, #0a0f16 100%);">
         <div class="starry-background"></div>
         <div style="display:flex; flex-direction:column; align-items:center; margin-top:60px; width:100%; padding: 0 24px;">
           <div class="setup-title">Cambiar PIN</div>
@@ -594,10 +594,10 @@
   <div class="modal-overlay" id="walletModal" style="z-index: 300;">
     <div class="settings-sheet" style="padding: 24px;">
         <h2 style="margin-top: 0; color: #fff;">Dirección XMR</h2>
-        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 20px;">Esta dirección se usará para recibir tus pagos de Nanopool.</p>
+        <p style="font-size: 12px; color: #9aa6b6; margin-bottom: 20px;">Esta dirección se usará para recibir tus pagos de Nanopool.</p>
         <input type="text" id="walletInput" class="address-input" placeholder="4...">
         <button id="saveWalletBtn" class="continue-btn">GUARDAR Y REINICIAR</button>
-        <button onclick="document.getElementById('walletModal').classList.remove('open')" style="background: none; border: none; color: #475569; width: 100%; margin-top: 15px; font-weight: 700; cursor: pointer;">CANCELAR</button>
+        <button onclick="document.getElementById('walletModal').classList.remove('open')" style="background: none; border: none; color: #4a5767; width: 100%; margin-top: 15px; font-weight: 700; cursor: pointer;">CANCELAR</button>
     </div>
   </div>
 
@@ -613,10 +613,10 @@
         </div>
         <div id="bottomSheetAccountsList" style="display:flex; flex-direction:column; gap:8px; max-height: 50vh; overflow-y:auto;"></div>
         <div style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 14px; padding-top: 14px; display:flex; flex-direction:column; gap:10px;">
-            <div class="dropdown-account-item" onclick="document.getElementById('accountSwitcherBottomSheet').classList.remove('open'); importNewAccount();" style="background: rgba(255, 140, 26, 0.1); border: 1.5px dashed rgba(255, 140, 26, 0.3);">
+            <div class="dropdown-account-item" onclick="document.getElementById('accountSwitcherBottomSheet').classList.remove('open'); importNewAccount();" style="background: rgba(201, 149, 120, 0.1); border: 1.5px dashed rgba(201, 149, 120, 0.3);">
                 <span style="font-size: 13px; font-weight: 700; color: var(--accent);">+ Importar cuenta existente</span>
             </div>
-            <div class="dropdown-account-item" onclick="document.getElementById('accountSwitcherBottomSheet').classList.remove('open'); showSetupFlow('create');" style="background: rgba(16,185,129,0.08); border: 1.5px dashed rgba(16,185,129,0.3);">
+            <div class="dropdown-account-item" onclick="document.getElementById('accountSwitcherBottomSheet').classList.remove('open'); showSetupFlow('create');" style="background: rgba(31, 102, 168, 0.08); border: 1.5px dashed rgba(31, 102, 168, 0.3);">
                 <span style="font-size: 13px; font-weight: 700; color: var(--success);">+ Crear cuenta nueva</span>
             </div>
         </div>
@@ -634,17 +634,17 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:12px; padding: 10px 4px 20px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 12px;">
-        <div style="width:44px; height:44px; border-radius:12px; background: rgba(255,140,26,0.12); display:flex; align-items:center; justify-content:center; color: var(--accent);">
+        <div style="width:44px; height:44px; border-radius:12px; background: rgba(201, 149, 120, 0.12); display:flex; align-items:center; justify-content:center; color: var(--accent);">
             <i data-lucide="contact" style="width:22px;height:22px;"></i>
         </div>
         <div>
             <div id="accountModalName" style="font-weight:800; font-size:15px; color:#fff;">Cargando cartera...</div>
-            <div id="accountModalAddr" style="font-size:11px; color:#64748b; font-family:'JetBrains Mono', monospace; margin-top:2px;">—</div>
+            <div id="accountModalAddr" style="font-size:11px; color:#4a5767; font-family:'JetBrains Mono', monospace; margin-top:2px;">—</div>
         </div>
     </div>
 
     <div class="settings-row" onclick="toggleInlineCredentials()">
-        <div class="row-icon" style="background: rgba(99,102,241,0.15); color: #818cf8;">
+        <div class="row-icon" style="background: rgba(109, 184, 255, 0.15); color: #6db8ff;">
             <i data-lucide="key-round" style="width:18px;height:18px;"></i>
         </div>
         <span class="row-label">Ver dirección y claves</span>
@@ -673,7 +673,7 @@
     </div>
 
     <div class="settings-row" onclick="toggleInlineAccountSwitcher()">
-        <div class="row-icon" style="background: rgba(16,185,129,0.15); color: var(--success);">
+        <div class="row-icon" style="background: rgba(31, 102, 168, 0.15); color: var(--success);">
             <i data-lucide="users" style="width:18px;height:18px;"></i>
         </div>
         <span class="row-label">Cambiar o añadir cuenta</span>
@@ -682,16 +682,16 @@
 
     <div id="inlineAccountSwitcherPanel" style="display:none; margin: 4px 0 16px 0;">
         <div id="inlineAccountsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
-        <div class="dropdown-account-item" onclick="importNewAccount()" style="margin-top: 8px; background: rgba(255, 140, 26, 0.1); border: 1.5px dashed rgba(255, 140, 26, 0.3);">
+        <div class="dropdown-account-item" onclick="importNewAccount()" style="margin-top: 8px; background: rgba(201, 149, 120, 0.1); border: 1.5px dashed rgba(201, 149, 120, 0.3);">
             <span style="font-size: 12px; font-weight: 700; color: var(--accent);">+ Importar cuenta</span>
         </div>
-        <div class="dropdown-account-item" onclick="document.getElementById('accountOptionsModal').style.display='none'; showSetupFlow('create');" style="margin-top: 6px; background: rgba(16,185,129,0.08); border: 1.5px dashed rgba(16,185,129,0.3);">
+        <div class="dropdown-account-item" onclick="document.getElementById('accountOptionsModal').style.display='none'; showSetupFlow('create');" style="margin-top: 6px; background: rgba(31, 102, 168, 0.08); border: 1.5px dashed rgba(31, 102, 168, 0.3);">
             <span style="font-size: 12px; font-weight: 700; color: var(--success);">+ Crear cuenta nueva</span>
         </div>
     </div>
 
     <div class="settings-row" onclick="document.getElementById('accountOptionsModal').style.display='none'; setTimeout(openChangePinModal, 200);">
-        <div class="row-icon" style="background: rgba(255,140,26,0.15); color: var(--accent);">
+        <div class="row-icon" style="background: rgba(201, 149, 120, 0.15); color: var(--accent);">
             <i data-lucide="lock" style="width:18px;height:18px;"></i>
         </div>
         <span class="row-label">Cambiar PIN</span>
@@ -699,7 +699,7 @@
     </div>
 
     <div class="settings-row" onclick="document.getElementById('accountOptionsModal').style.display='none'; showToast('Sección cerrada');" style="border-bottom: none;">
-        <div class="row-icon" style="background: rgba(255,255,255,0.06); color: #94a3b8;">
+        <div class="row-icon" style="background: rgba(255,255,255,0.06); color: #9aa6b6;">
             <i data-lucide="log-out" style="width:18px;height:18px;"></i>
         </div>
         <span class="row-label">Cerrar sección</span>
@@ -720,7 +720,7 @@
         </div>
     </div>
 
-    <p style="font-size: 11px; color: #64748b; margin: 0 0 16px 0; line-height: 1.5;">Datos reales en vivo desde CoinGecko, ordenados de mayor a menor capitalización de mercado.</p>
+    <p style="font-size: 11px; color: #4a5767; margin: 0 0 16px 0; line-height: 1.5;">Datos reales en vivo desde CoinGecko, ordenados de mayor a menor capitalización de mercado.</p>
 
     <div id="top100List" style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 30px;">
       <div style="text-align: center; padding: 40px; color: var(--text-dim);">Cargando ranking...</div>
@@ -759,11 +759,11 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                 <div class="detail-card-metric">
                     <span style="font-size: 10px; color: var(--text-dim); font-weight: 700; letter-spacing: 0.5px;">HASHRATE ACTUAL</span>
-                    <span id="modalDeviceHashrate" style="font-size: 22px; font-weight: 800; color: #00D1FF; margin-top: 4px; font-family: 'JetBrains Mono', monospace;">342 H/s</span>
+                    <span id="modalDeviceHashrate" style="font-size: 22px; font-weight: 800; color: #1f66a8; margin-top: 4px; font-family: 'JetBrains Mono', monospace;">342 H/s</span>
                 </div>
                 <div class="detail-card-metric">
                     <span style="font-size: 10px; color: var(--text-dim); font-weight: 700; letter-spacing: 0.5px;">PROMEDIO (6H)</span>
-                    <span id="modalDeviceAvgHashrate" style="font-size: 22px; font-weight: 800; color: #8b5cf6; margin-top: 4px; font-family: 'JetBrains Mono', monospace;">339 H/s</span>
+                    <span id="modalDeviceAvgHashrate" style="font-size: 22px; font-weight: 800; color: #6db8ff; margin-top: 4px; font-family: 'JetBrains Mono', monospace;">339 H/s</span>
                 </div>
             </div>
 
@@ -774,12 +774,12 @@
                     <span style="font-size: 10px; color: var(--success); font-weight: 700;">ESTABLE</span>
                 </div>
                 <div style="height: 100px; position: relative; margin-top: 10px;">
-                    <svg viewBox="0 0 300 100" style="width: 100%; height: 100%; stroke: #00D1FF; fill: none;">
+                    <svg viewBox="0 0 300 100" style="width: 100%; height: 100%; stroke: #1f66a8; fill: none;">
                         <path d="M 0,75 Q 50,30 100,60 T 200,40 T 300,30" stroke-width="3" stroke-linecap="round"></path>
-                        <path d="M 0,75 Q 50,30 100,60 T 200,40 T 300,30 L 300,100 L 0,100 Z" fill="rgba(0, 209, 255, 0.05)" stroke="none"></path>
-                        <circle cx="100" cy="60" r="4" fill="#00D1FF"></circle>
-                        <circle cx="200" cy="40" r="4" fill="#00D1FF"></circle>
-                        <circle cx="300" cy="30" r="4" fill="#00D1FF"></circle>
+                        <path d="M 0,75 Q 50,30 100,60 T 200,40 T 300,30 L 300,100 L 0,100 Z" fill="rgba(31, 102, 168, 0.05)" stroke="none"></path>
+                        <circle cx="100" cy="60" r="4" fill="#1f66a8"></circle>
+                        <circle cx="200" cy="40" r="4" fill="#1f66a8"></circle>
+                        <circle cx="300" cy="30" r="4" fill="#1f66a8"></circle>
                     </svg>
                 </div>
             </div>
@@ -805,21 +805,21 @@
 
         <!-- HARDWARE DIAGNOSTICS SECTION (datos reales que el navegador sí puede reportar) -->
         <div id="detailSectionPing" style="display: none; flex-direction: column; gap: 16px;">
-            <div class="dashboard-panel" style="padding: 14px; background: rgba(0,209,255,0.06); border: 1px solid rgba(0,209,255,0.2);">
-                <p style="font-size: 11px; color: #00D1FF; margin: 0; line-height: 1.5;">Esta prueba mide, en tiempo real desde tu navegador, la latencia real de ida y vuelta contra la API de Nanopool. No es la latencia del dispositivo minero en sí (eso requeriría acceso a su red local), sino la de tu conexión hasta el pool.</p>
+            <div class="dashboard-panel" style="padding: 14px; background: rgba(31, 102, 168, 0.06); border: 1px solid rgba(31, 102, 168, 0.2);">
+                <p style="font-size: 11px; color: #1f66a8; margin: 0; line-height: 1.5;">Esta prueba mide, en tiempo real desde tu navegador, la latencia real de ida y vuelta contra la API de Nanopool. No es la latencia del dispositivo minero en sí (eso requeriría acceso a su red local), sino la de tu conexión hasta el pool.</p>
             </div>
 
             <div class="dashboard-panel" style="padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
                 <span style="font-size: 10px; color: var(--text-dim); font-weight: 700; letter-spacing: 0.5px;">ÚLTIMA LATENCIA MEDIDA</span>
-                <span id="pingResultValue" style="font-size: 34px; font-weight: 800; color: #00D1FF; font-family: 'JetBrains Mono', monospace;">-- ms</span>
+                <span id="pingResultValue" style="font-size: 34px; font-weight: 800; color: #1f66a8; font-family: 'JetBrains Mono', monospace;">-- ms</span>
                 <span id="pingResultStatus" style="font-size: 11px; color: var(--text-dim);">Presiona el botón para medir</span>
             </div>
 
-            <button class="pill-btn" id="pingTestBtn" style="padding: 14px; font-size: 12px; font-weight: 800; color: #00D1FF; background: rgba(0, 209, 255, 0.1); border-color: rgba(0, 209, 255, 0.3);" onclick="triggerDeviceAction('ping')">EJECUTAR PRUEBA DE PING</button>
+            <button class="pill-btn" id="pingTestBtn" style="padding: 14px; font-size: 12px; font-weight: 800; color: #1f66a8; background: rgba(31, 102, 168, 0.1); border-color: rgba(31, 102, 168, 0.3);" onclick="triggerDeviceAction('ping')">EJECUTAR PRUEBA DE PING</button>
         </div>
 
         <div style="display: flex; gap: 12px; margin-top: auto;">
-            <button class="pill-btn" style="padding: 14px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3); color: #ef4444;" onclick="triggerDeviceAction('reboot')">REINICIAR SERVICIO</button>
+            <button class="pill-btn" style="padding: 14px; font-size: 12px; font-weight: 800; background: rgba(255, 98, 87, 0.1); border-color: rgba(255, 98, 87, 0.3); color: #ff6257;" onclick="triggerDeviceAction('reboot')">REINICIAR SERVICIO</button>
         </div>
     </div>
   </div>

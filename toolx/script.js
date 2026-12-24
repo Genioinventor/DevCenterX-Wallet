@@ -195,16 +195,16 @@ function checkAddress() {
         valid = true; color = 'var(--green)';
     } else if (/^A[0-9A-Za-z]{105}$/.test(addr)) {
         type = 'Dirección Monero Integrated';
-        valid = true; color = '#60a5fa';
+        valid = true; color = '#6db8ff';
     } else if (/^(1|3)[0-9A-Za-z]{25,34}$/.test(addr)) {
         type = 'Dirección Bitcoin (Legacy/P2SH)';
-        valid = true; color = '#f59e0b';
+        valid = true; color = '#8a5a3e';
     } else if (/^bc1[0-9A-Za-z]{39,59}$/.test(addr)) {
         type = 'Dirección Bitcoin (Bech32 / SegWit)';
-        valid = true; color = '#f59e0b';
+        valid = true; color = '#8a5a3e';
     } else if (/^0x[0-9a-fA-F]{40}$/.test(addr)) {
         type = 'Dirección Ethereum / ERC-20';
-        valid = true; color = '#818cf8';
+        valid = true; color = '#6db8ff';
     } else {
         type = 'Dirección no reconocida o inválida';
         valid = false; color = 'var(--red)';

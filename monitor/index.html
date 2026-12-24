@@ -27,18 +27,18 @@
           },
           colors: {
             dark: {
-              950: '#050705',
-              900: '#090d08',
-              850: '#10170f',
-              800: '#172215',
-              750: '#1f2e1c',
-              700: '#2c4028',
-              600: '#3e5938',
-              500: '#54784c',
+              950: '#174f84',
+              900: '#174f84',
+              850: '#174f84',
+              800: '#174f84',
+              750: '#174f84',
+              700: '#174f84',
+              600: '#174f84',
+              500: '#1f66a8',
             },
             accent: {
-              xmr: '#ff6600',
-              kas: '#10b981',
+              xmr: '#b3261e',
+              kas: '#1f66a8',
             }
           }
         }
@@ -48,8 +48,8 @@
 
   <style>
     :root {
-      --accent-color: #ff6600;
-      --accent-shadow: rgba(255, 102, 0, 0.15);
+      --accent-color: #b3261e;
+      --accent-shadow: rgba(179, 38, 30, 0.15);
     }
     
     .custom-accent-text { color: var(--accent-color); }
@@ -62,10 +62,10 @@
       height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #090d08;
+      background: #174f84;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1f2e1c;
+      background: #174f84;
       border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -81,10 +81,10 @@
         box-shadow: 0 0 0 0 var(--accent-shadow);
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(255, 102, 0, 0);
+        box-shadow: 0 0 0 8px rgba(179, 38, 30, 0);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(255, 102, 0, 0);
+        box-shadow: 0 0 0 0 rgba(179, 38, 30, 0);
       }
     }
 
@@ -94,15 +94,15 @@
     }
     
     .terminal-box {
-      background-color: #030503;
-      border: 1px solid #172215;
+      background-color: #174f84;
+      border: 1px solid #174f84;
     }
   </style>
   <meta name="theme-color" content="#0a0f16" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
-  <link rel="stylesheet" href="../devcenterx-theme.css">
+  <link rel="stylesheet" href="../devcenterx-theme.css?v=9">
 </head>
-<body class="bg-dark-950 text-[#edf4ec] font-sans min-h-screen selection:bg-dark-750 selection:text-white">
+<body class="bg-dark-950 text-[#e5e9ee] font-sans min-h-screen selection:bg-dark-750 selection:text-white">
 
   <div class="app-container min-h-screen flex flex-col pb-24 md:pb-6 border-x border-dark-900 bg-dark-900 shadow-2xl">
     
@@ -173,7 +173,7 @@
                 <p class="text-[10px] font-mono tracking-widest text-gray-500 uppercase">Balance en Pool No Retirado</p>
                 <span class="text-[9px] bg-dark-750 text-gray-400 px-1.5 py-0.5 rounded border border-dark-700 font-bold uppercase animate-pulse" id="pool-name-tag">NANOPOOL</span>
               </div>
-              <h2 class="text-2xl md:text-4xl font-extrabold font-mono text-emerald-400 tracking-tight mt-1" id="d-balance">0.00000000 XMR</h2>
+              <h2 class="text-2xl md:text-4xl font-extrabold font-mono dcx-blue-text tracking-tight mt-1" id="d-balance">0.00000000 XMR</h2>
             </div>
             
             <!-- Selector de Criptodivisas/Fíat Base -->
@@ -190,7 +190,7 @@
           
           <div class="flex justify-between items-center mt-3">
             <p class="text-lg text-gray-300 font-bold font-mono animate-pulse" id="d-balance-converted">0.00 USD</p>
-            <div class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold shadow-sm" id="coin-price-tag">
+            <div class="px-2.5 py-1 rounded-lg dcx-blue-soft border border-emerald-500/20 dcx-blue-text text-xs font-mono font-bold shadow-sm" id="coin-price-tag">
               Cargando cotización...
             </div>
           </div>
@@ -235,7 +235,7 @@
               <h3 class="text-xl font-extrabold font-mono text-white mt-1" id="d-workers-count">0 / 0</h3>
               <p class="text-[10px] text-gray-400 mt-1">Sincronizado sin demoras</p>
             </div>
-            <div class="p-3 bg-dark-800 rounded-xl border border-dark-750 text-sky-400 shadow-sm">
+            <div class="p-3 bg-dark-800 rounded-xl border border-dark-750 dcx-blue-text shadow-sm">
               <i data-lucide="server" class="w-5 h-5"></i>
             </div>
           </div>
@@ -247,7 +247,7 @@
               <h3 class="text-lg font-extrabold font-mono text-white mt-1 truncate max-w-[170px]" id="d-diff">0</h3>
               <p class="text-[10px] text-gray-400 mt-1">Consenso de cadena global</p>
             </div>
-            <div class="p-3 bg-dark-800 rounded-xl border border-dark-750 text-indigo-400 shadow-sm">
+            <div class="p-3 bg-dark-800 rounded-xl border border-dark-750 dcx-blue-text shadow-sm">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
           </div>
@@ -276,10 +276,10 @@
         <div class="bg-dark-850 border border-dark-800 rounded-2xl p-5 shadow-lg">
           <div class="flex justify-between items-center mb-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-              <i data-lucide="globe" class="w-4.5 h-4.5 text-indigo-400"></i>
+              <i data-lucide="globe" class="w-4.5 h-4.5 dcx-blue-text"></i>
               Telemetría Avanzada y Enlaces Blockchain
             </h4>
-            <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-400">
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold dcx-blue-text">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> CONEXIÓN DIRECTA CON API
             </span>
           </div>
@@ -347,7 +347,7 @@
             </div>
             <div class="p-3 bg-dark-900 border border-dark-800 rounded-xl col-span-2 sm:col-span-1">
               <p class="text-[9px] text-gray-500 uppercase font-mono">Estatus Nodos</p>
-              <p class="text-sm font-bold text-emerald-400 mt-0.5 flex items-center gap-1">
+              <p class="text-sm font-bold dcx-blue-text mt-0.5 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ONLINE
               </p>
             </div>
@@ -386,7 +386,7 @@
         <!-- Estimador Diario / Horario -->
         <div class="bg-dark-850 border border-dark-800 rounded-2xl p-5 shadow-lg">
           <h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4 flex items-center gap-2">
-            <i data-lucide="banknote" class="w-4.5 h-4.5 text-emerald-400"></i>
+            <i data-lucide="banknote" class="w-4.5 h-4.5 dcx-blue-text"></i>
             Rendimiento de Minado Estimado (Estadísticas Reales)
           </h3>
           
@@ -398,7 +398,7 @@
             </div>
             <div class="p-4 bg-dark-900 border border-dark-800 rounded-xl shadow-sm">
               <p class="text-xs text-gray-500 font-mono">Ganancia Estimada 24 Horas</p>
-              <p class="text-lg font-extrabold font-mono text-emerald-400 mt-1" id="e-day">0.00000000 XMR</p>
+              <p class="text-lg font-extrabold font-mono dcx-blue-text mt-1" id="e-day">0.00000000 XMR</p>
               <p class="text-[11px] text-gray-400" id="e-day-usd">$0.00 USD</p>
             </div>
           </div>
@@ -407,7 +407,7 @@
         <!-- Planificador de Metas de Retiro (Goal Tracker) -->
         <div class="bg-dark-850 border border-dark-800 rounded-2xl p-5 shadow-lg space-y-4">
           <div class="flex items-center gap-2 border-b border-dark-800 pb-3">
-            <i data-lucide="target" class="w-5 h-5 text-emerald-400"></i>
+            <i data-lucide="target" class="w-5 h-5 dcx-blue-text"></i>
             <div>
               <h4 class="text-sm font-bold text-white">Rastreador de Metas de Cobro</h4>
               <p class="text-[10px] text-gray-500 font-mono">Calcula el tiempo necesario para completar tu próximo retiro basándose en el hashrate actual.</p>
@@ -433,14 +433,14 @@
             <div id="goal-progress-bar" class="bg-emerald-400 h-full w-0 transition-all duration-500"></div>
           </div>
           <div class="flex justify-between text-[10px] font-mono text-gray-500">
-            <span>Balance Actual: <span id="goal-progress-current" class="text-emerald-400">0.00</span></span>
+            <span>Balance Actual: <span id="goal-progress-current" class="dcx-blue-text">0.00</span></span>
             <span>Meta: <span id="goal-progress-target" class="text-white">1.00</span></span>
           </div>
         </div>
 
         <div class="bg-dark-850 border border-dark-800 rounded-2xl p-5 shadow-lg space-y-4">
           <div class="flex items-center gap-2 border-b border-dark-800 pb-3">
-            <i data-lucide="line-chart" class="w-5 h-5 text-indigo-400"></i>
+            <i data-lucide="line-chart" class="w-5 h-5 dcx-blue-text"></i>
             <div>
               <h4 class="text-sm font-bold text-white">Calculadora de Retorno de Inversión (ROI)</h4>
               <p class="text-[10px] text-gray-500 font-mono font-bold">Estima los plazos de amortización y ganancia neta de adquisición de hardware.</p>
@@ -467,7 +467,7 @@
         <div class="bg-dark-850 border border-dark-800 rounded-2xl p-5 space-y-4 shadow-lg">
           <div class="flex justify-between items-center border-b border-dark-800 pb-3 flex-wrap gap-2">
             <div class="flex items-center gap-2.5">
-              <i data-lucide="calculator" class="w-5 h-5 text-indigo-400"></i>
+              <i data-lucide="calculator" class="w-5 h-5 dcx-blue-text"></i>
               <div>
                 <h4 class="text-sm font-bold text-white">Calculadora de Red Ajustable</h4>
                 <p class="text-[10px] text-gray-500 font-mono">Modela escenarios dinámicos basados en constantes de la blockchain en vivo.</p>
@@ -522,7 +522,7 @@
                   <th class="px-3 py-2">Bruto Cripto</th>
                   <th class="px-3 py-2">Bruto (<span class="target-cur-label">USD</span>)</th>
                   <th class="px-3 py-2 text-red-400">Costo Energía</th>
-                  <th class="px-3 py-2 rounded-r-lg text-emerald-400 font-bold">Ganancia Neta</th>
+                  <th class="px-3 py-2 rounded-r-lg dcx-blue-text font-bold">Ganancia Neta</th>
                 </tr>
               </thead>
               <tbody class="font-mono divide-y divide-dark-800" id="calc-results-body">
@@ -585,17 +585,17 @@
       <div class="space-y-2 font-mono text-[11px]">
         <div class="p-3 bg-dark-900 border border-dark-800 rounded-xl flex justify-between items-center">
           <span>API CryptoCompare:</span>
-          <span id="tel-latency-prices" class="text-emerald-400 font-bold">-- ms</span>
+          <span id="tel-latency-prices" class="dcx-blue-text font-bold">-- ms</span>
         </div>
         
         <div class="p-3 bg-dark-900 border border-dark-800 rounded-xl flex justify-between items-center">
           <span>Pool Node Monero (Nanopool):</span>
-          <span id="tel-latency-xmr" class="text-emerald-400 font-bold">-- ms</span>
+          <span id="tel-latency-xmr" class="dcx-blue-text font-bold">-- ms</span>
         </div>
         
         <div class="p-3 bg-dark-900 border border-dark-800 rounded-xl flex justify-between items-center">
           <span>Pool Node Kaspa (2Miners):</span>
-          <span id="tel-latency-kas" class="text-emerald-400 font-bold">-- ms</span>
+          <span id="tel-latency-kas" class="dcx-blue-text font-bold">-- ms</span>
         </div>
       </div>
 
@@ -618,7 +618,7 @@
       </button>
       
       <div class="flex items-center gap-2.5 border-b border-dark-800 pb-3">
-        <i data-lucide="wallet" class="w-5 h-5 text-indigo-400"></i>
+        <i data-lucide="wallet" class="w-5 h-5 dcx-blue-text"></i>
         <h3 class="text-lg font-bold">Wallets de Destino</h3>
       </div>
       
@@ -632,7 +632,7 @@
         
         <div>
           <label class="block text-gray-400 font-bold mb-1">KASPA (KAS) ADDRESS:</label>
-          <input type="text" id="input-wallet-kas" class="w-full p-2.5 bg-dark-900 border border-dark-800 rounded-lg text-[10px] text-white focus:outline-none focus:border-teal-500 font-mono">
+          <input type="text" id="input-wallet-kas" class="w-full p-2.5 bg-dark-900 border border-dark-800 rounded-lg text-[10px] text-white focus:outline-none focus:dcx-blue-border font-mono">
         </div>
       </div>
 
@@ -718,7 +718,7 @@
       if (localStorage.getItem('dev_offline_alerts') === 'true') {
         offlineAlertsActive = true;
         const btn = document.getElementById('btn-offline-alerts');
-        btn.className = "px-2 py-0.5 rounded text-[9px] font-bold uppercase transition-all bg-emerald-500/10 border border-emerald-500/30 text-emerald-400";
+        btn.className = "px-2 py-0.5 rounded text-[9px] font-bold uppercase transition-all dcx-blue-soft border dcx-blue-border dcx-blue-text";
         btn.textContent = "ON";
       }
 
@@ -1059,7 +1059,7 @@
         return `
           <div class="flex flex-wrap gap-2 justify-between items-center p-3 bg-dark-900 border border-dark-800 rounded-xl text-xs font-mono">
             <div class="flex items-center gap-2">
-              <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
+              <div class="p-2 dcx-blue-soft dcx-blue-text rounded-lg">
                 <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
               </div>
               <div>
@@ -1179,7 +1179,7 @@
               </div>
               <div class="text-right">
                 <p class="font-extrabold text-white font-mono text-xs">${w.hashrate.toLocaleString()}${suffix}</p>
-                <span class="text-[9px] uppercase font-bold text-emerald-400">${w.status === 'online' ? 'En Línea' : 'Caído'}</span>
+                <span class="text-[9px] uppercase font-bold dcx-blue-text">${w.status === 'online' ? 'En Línea' : 'Caído'}</span>
               </div>
             </div>
             <div class="flex items-center gap-2 mt-2 pt-2 border-t border-dark-800">
@@ -1196,7 +1196,7 @@
       localStorage.setItem('dev_offline_alerts', offlineAlertsActive);
       const btn = document.getElementById('btn-offline-alerts');
       if (offlineAlertsActive) {
-        btn.className = "px-2 py-0.5 rounded text-[9px] font-bold uppercase transition-all bg-emerald-500/10 border border-emerald-500/30 text-emerald-400";
+        btn.className = "px-2 py-0.5 rounded text-[9px] font-bold uppercase transition-all dcx-blue-soft border dcx-blue-border dcx-blue-text";
         btn.textContent = "ON";
         showToast("Alarmas de desconexión activadas localmente", "success");
       } else {
@@ -1268,7 +1268,7 @@
             <td class="px-3 py-3 text-white font-mono">${cryptoEarn.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 8 })} ${currentCoin.toUpperCase()}</td>
             <td class="px-3 py-3 text-gray-300 font-mono">${grossConverted.toLocaleString(undefined, { style: 'currency', currency: currentBaseCurrency })}</td>
             <td class="px-3 py-3 text-rose-400 font-medium font-mono">${energyCostConverted.toLocaleString(undefined, { style: 'currency', currency: currentBaseCurrency })}</td>
-            <td class="px-3 py-3 font-bold font-mono ${netConverted >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${netConverted.toLocaleString(undefined, { style: 'currency', currency: currentBaseCurrency })}</td>
+            <td class="px-3 py-3 font-bold font-mono ${netConverted >= 0 ? 'dcx-blue-text' : 'text-rose-400'}">${netConverted.toLocaleString(undefined, { style: 'currency', currency: currentBaseCurrency })}</td>
           </tr>
         `;
       }).join('');
@@ -1337,7 +1337,7 @@
 
       if (remainingCrypto <= 0) {
         resultElement.textContent = "¡Meta Alcanzada!";
-        resultElement.className = "text-base font-extrabold text-emerald-400 mt-1 font-mono";
+        resultElement.className = "text-base font-extrabold dcx-blue-text mt-1 font-mono";
         return;
       }
 
@@ -1416,7 +1416,7 @@
       const xmrEl = document.getElementById('tel-latency-xmr');
       if (latencies.xmr > 0) {
         xmrEl.textContent = `${latencies.xmr} ms`;
-        xmrEl.className = "text-emerald-400 font-bold";
+        xmrEl.className = "dcx-blue-text font-bold";
       } else {
         xmrEl.textContent = "Inactivo";
         xmrEl.className = "text-gray-500 font-medium";
@@ -1425,7 +1425,7 @@
       const kasEl = document.getElementById('tel-latency-kas');
       if (latencies.kas > 0) {
         kasEl.textContent = `${latencies.kas} ms`;
-        kasEl.className = "text-emerald-400 font-bold";
+        kasEl.className = "dcx-blue-text font-bold";
       } else {
         kasEl.textContent = "Inactivo";
         kasEl.className = "text-gray-500 font-medium";
@@ -1527,27 +1527,27 @@
       if (coin === 'xmr') {
         document.getElementById(tabs.xmr).classList.add('bg-dark-900', 'shadow', 'text-orange-500', 'custom-accent-text', 'border-orange-500/20');
         document.getElementById(tabs.kas).classList.add('border-transparent', 'text-gray-400', 'hover:text-white', 'hover:bg-dark-850');
-        document.documentElement.style.setProperty('--accent-color', '#ff6600');
-        document.documentElement.style.setProperty('--accent-shadow', 'rgba(255, 102, 0, 0.15)');
+        document.documentElement.style.setProperty('--accent-color', '#b3261e');
+        document.documentElement.style.setProperty('--accent-shadow', 'rgba(179, 38, 30, 0.15)');
         
         // Iconos
         const icon = document.getElementById('coin-main-icon');
-        icon.classList.remove('text-emerald-400');
+        icon.classList.remove('dcx-blue-text');
         icon.classList.add('text-orange-500', 'custom-accent-text');
         document.getElementById('brand-x').className = "text-orange-500 custom-accent-text font-black transition-colors duration-300";
         document.getElementById('glow-zap-box').className = "p-3 bg-dark-800 rounded-xl border border-dark-750 text-orange-500 custom-accent-text shadow-sm";
       } else {
-        document.getElementById(tabs.kas).classList.add('bg-dark-900', 'shadow', 'text-emerald-400', 'border-emerald-400/20');
+        document.getElementById(tabs.kas).classList.add('bg-dark-900', 'shadow', 'dcx-blue-text', 'border-emerald-400/20');
         document.getElementById(tabs.xmr).classList.add('border-transparent', 'text-gray-400', 'hover:text-white', 'hover:bg-dark-850');
-        document.documentElement.style.setProperty('--accent-color', '#10b981');
-        document.documentElement.style.setProperty('--accent-shadow', 'rgba(16, 185, 129, 0.15)');
+        document.documentElement.style.setProperty('--accent-color', '#1f66a8');
+        document.documentElement.style.setProperty('--accent-shadow', 'rgba(31, 102, 168, 0.15)');
         
         // Iconos
         const icon = document.getElementById('coin-main-icon');
         icon.classList.remove('text-orange-500', 'custom-accent-text');
-        icon.classList.add('text-emerald-400');
-        document.getElementById('brand-x').className = "text-emerald-400 font-black transition-colors duration-300";
-        document.getElementById('glow-zap-box').className = "p-3 bg-dark-800 rounded-xl border border-dark-750 text-emerald-400 shadow-sm";
+        icon.classList.add('dcx-blue-text');
+        document.getElementById('brand-x').className = "dcx-blue-text font-black transition-colors duration-300";
+        document.getElementById('glow-zap-box').className = "p-3 bg-dark-800 rounded-xl border border-dark-750 dcx-blue-text shadow-sm";
       }
 
       resetCalculatorDefaults();
@@ -1562,7 +1562,7 @@
 
     function initializeChart() {
       const ctx = document.getElementById('hashrateChart').getContext('2d');
-      const accentColor = currentCoin === 'xmr' ? '#ff6600' : '#10b981';
+      const accentColor = currentCoin === 'xmr' ? '#b3261e' : '#1f66a8';
 
       hashrateChart = new Chart(ctx, {
         type: 'line',
@@ -1576,7 +1576,7 @@
             pointRadius: 3,
             pointBackgroundColor: accentColor,
             fill: true,
-            backgroundColor: 'rgba(23, 34, 21, 0.35)',
+            backgroundColor: 'rgba(23, 79, 132, 0.35)',
             tension: 0.35
           }]
         },
@@ -1585,8 +1585,8 @@
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: '#8b9484', font: { family: 'JetBrains Mono', size: 9 } } },
-            y: { grid: { color: '#172215' }, ticks: { color: '#8b9484', font: { family: 'JetBrains Mono', size: 9 } } }
+            x: { grid: { display: false }, ticks: { color: '#8a5a3e', font: { family: 'JetBrains Mono', size: 9 } } },
+            y: { grid: { color: '#174f84' }, ticks: { color: '#8a5a3e', font: { family: 'JetBrains Mono', size: 9 } } }
           }
         }
       });
@@ -1594,7 +1594,7 @@
 
     function updateChartData() {
       if (!hashrateChart) return;
-      const accentColor = currentCoin === 'xmr' ? '#ff6600' : '#10b981';
+      const accentColor = currentCoin === 'xmr' ? '#b3261e' : '#1f66a8';
       
       hashrateChart.data.labels = chartLabels;
       hashrateChart.data.datasets[0].data = currentCoin === 'xmr' ? chartDataXmr : chartDataKas;
@@ -1611,12 +1611,12 @@
       
       let bg = 'bg-dark-850 border-dark-700';
       let icon = 'info';
-      let textCol = 'text-sky-400';
+      let textCol = 'dcx-blue-text';
 
       if (type === 'success') {
         bg = 'bg-emerald-950/90 border-emerald-800/50';
         icon = 'check-circle';
-        textCol = 'text-emerald-400';
+        textCol = 'dcx-blue-text';
       } else if (type === 'error') {
         bg = 'bg-rose-950/90 border-rose-800/50';
         icon = 'alert-triangle';

@@ -59,7 +59,7 @@ async function loadWorkers() {
             </div>`;
         }
     } catch (e) {
-        list.innerHTML = `<div class="state-msg" style="color:#ef4444;">
+        list.innerHTML = `<div class="state-msg" style="color:#ff6257;">
             <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <div>Error al conectar con Nanopool.<br>Verifica tu conexión.</div>
         </div>`;
@@ -76,7 +76,7 @@ function renderWorkers(ws) {
         if (alive) active++; else inactive++;
         return `
         <div class="device-card ${alive ? 'alive' : 'dead'}" onclick='openDetail(${i})'>
-            <div class="device-icon" style="background:${alive ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.05)'}; color:${alive ? 'var(--success)' : 'var(--faint)'}">
+            <div class="device-icon" style="background:${alive ? 'rgba(31, 102, 168, 0.1)' : 'rgba(255,255,255,0.05)'}; color:${alive ? 'var(--success)' : 'var(--faint)'}">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
                     <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
@@ -180,7 +180,7 @@ function generateLogs(name, alive) {
         const div = document.createElement('div');
         div.textContent = log;
         if (log.includes('[SUCCESS]') || log.includes('[OK]'))     div.style.color = 'var(--success)';
-        else if (log.includes('[ERROR]') || log.includes('[WARNING]')) div.style.color = '#ef4444';
+        else if (log.includes('[ERROR]') || log.includes('[WARNING]')) div.style.color = '#ff6257';
         else if (log.includes('[INFO]'))  div.style.color = 'var(--cyan)';
         term.appendChild(div);
     });
